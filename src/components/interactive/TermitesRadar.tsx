@@ -12,14 +12,14 @@ const LEVELS = [
   {
     id: '01',
     level: 'Nivel 01 • Detección',
-    title: 'Diagnóstico Acústico y Termografía',
-    subtitle: 'Localización No Destructiva de Puntos Críticos',
-    badge: 'Diagnóstico Focalizado',
+    title: 'Inspección y diagnóstico',
+    subtitle: 'Localización de puntos de actividad',
+    badge: 'Diagnóstico focalizado',
     description:
-      'Utilizamos termografía infrarroja y sensores bio-acústicos de alta sensibilidad para detectar la actividad xilófaga oculta en el interior de vigas, marcos, entrepisos y cielorrasos sin alterar la estética arquitectónica.',
-    method: 'Sensores acústicos + Termografía FLIR',
+      'Inspeccionamos vigas, marcos, entrepisos y cielorrasos en busca de signos de actividad xilófaga (galerías, tubos de barro, excrementos y madera dañada) para definir el tratamiento adecuado.',
+    method: 'Inspección visual y sondeo',
     accuracy: 'Alta precisión acústica y térmica',
-    deliverable: 'Mapa térmico de actividad xilófaga',
+    deliverable: 'Informe con zonas de actividad y recomendaciones',
     imageSrc: '/images/cards/card_termitas_diagnostico.jpg',
     actionLabel: 'Solicitar Diagnóstico No Destructivo',
     serviceKey: 'Termitas - Prevención y Diagnóstico',
@@ -131,7 +131,7 @@ export const TermitesRadar: React.FC<TermitesRadarProps> = ({ onOpenQuote: _onOp
 
             <div className="mt-5 flex items-center gap-2 text-[11px] text-slate-500 font-normal">
               <CheckCircle2 className="h-3.5 w-3.5 text-amber-700 shrink-0" />
-              <span>El control xilófago requiere consecutividad en el monitoreo y seguimiento técnico continuo.</span>
+              <span>El control de termitas requiere monitoreo continuo.</span>
             </div>
           </div>
 

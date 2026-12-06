@@ -17,13 +17,13 @@ const SECTORS = [
 const NEEDS = [
   { id: 'mip', label: 'Manejo MIP Integral', desc: 'Diagnóstico + Tratamiento + Acta' },
   { id: 'plagas', label: 'Roedores o Insectos', desc: 'Tratamiento focalizado y exclusión' },
-  { id: 'sanitizacion', label: 'Sanitización Quirúrgica', desc: 'Nebulización ULV de amplio espectro' },
+  { id: 'sanitizacion', label: 'Sanitización Ambiental', desc: 'Nebulización ULV de amplio espectro' },
   { id: 'aves_termitas', label: 'Aves o Termitas', desc: 'Exclusión y detección no destructiva' },
 ];
 
 const URGENCIES = [
-  { id: 'urgente', label: 'Urgencia < 4h', desc: 'Respuesta prioritaria en ruta' },
-  { id: 'normal', label: 'En 24 Horas', desc: 'Inspección técnica programada' },
+  { id: 'urgente', label: 'Atención prioritaria', desc: 'Se coordina según disponibilidad' },
+  { id: 'normal', label: 'Visita de diagnóstico', desc: 'Se agenda en el menor tiempo posible' },
   { id: 'preventivo', label: 'Plan Periódico', desc: 'Control continuo y seguimiento técnico' },
 ];
 
@@ -51,8 +51,8 @@ export const SanitizationEstimator: React.FC<SanitizationEstimatorProps> = ({ on
           <span className="text-[10px] sm:text-xs text-slate-400 font-light mt-1">Reingreso seguro a las instalaciones</span>
         </div>
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left px-2 sm:px-4">
-          <span className="text-xl sm:text-2xl font-black text-emerald-400 leading-none">INVIMA / BPM</span>
-          <span className="text-[10px] sm:text-xs text-slate-400 font-light mt-1">Certificación oficial para auditorías</span>
+          <span className="text-xl sm:text-2xl font-black text-emerald-400 leading-none">Normativa Sanitaria</span>
+          <span className="text-[10px] sm:text-xs text-slate-400 font-light mt-1">Informes oficiales para auditorías</span>
         </div>
       </div>
 
@@ -65,11 +65,11 @@ export const SanitizationEstimator: React.FC<SanitizationEstimatorProps> = ({ on
               <span>Cotizador Express Interactivo</span>
             </div>
             <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-              Calcula tu Presupuesto en 3 Clics
+              Calcule su Presupuesto en 3 Clics
             </h3>
           </div>
           <span className="text-[11px] text-slate-400 font-light">
-            Respuesta técnica inmediata sin compromiso.
+            Atención técnica sin compromiso.
           </span>
         </div>
 
@@ -78,7 +78,7 @@ export const SanitizationEstimator: React.FC<SanitizationEstimatorProps> = ({ on
           {/* Step 1: Sector */}
           <div className="flex flex-col gap-2">
             <span className="text-[11px] uppercase tracking-wider text-teal-300 font-bold">
-              1. Selecciona tu Sector
+              1. Seleccione su Sector
             </span>
             <div className="flex flex-col gap-1.5">
               {SECTORS.map((s, i) => {

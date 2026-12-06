@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
   ShieldCheck,
@@ -36,7 +36,7 @@ const SECTORS = [
   { id: 'alimentos', label: 'Industrial & Alimentos', icon: Factory, desc: 'Plantas, bodegas y manufactura' },
   { id: 'clinico', label: 'Clínico & Laboratorios', icon: Stethoscope, desc: 'Hospitales, IPS y farmacéutica' },
   { id: 'comercial', label: 'Oficinas & Comercio', icon: Building2, desc: 'Sedes corporativas y locales' },
-  { id: 'residencial', label: 'Hogares & Conjuntos', icon: Home, desc: 'Conjuntos y residencias' },
+  { id: 'residencial', label: 'Hogares & Conjuntos', icon: Home, desc: 'Casas, apartamentos y conjuntos' },
 ];
 
 const NEEDS = [
@@ -72,7 +72,7 @@ const NEEDS = [
     id: 'termitas',
     label: 'Control de Termitas',
     mappedOption: 'Control de Termitas',
-    desc: 'Inspección termográfica no destructiva',
+    desc: 'Inspección y diagnóstico de actividad',
     icon: Search,
   },
   {
@@ -85,33 +85,42 @@ const NEEDS = [
 ];
 
 const URGENCIES = [
-  { id: 'urgente', label: 'Urgencia Prioritaria < 4h', desc: 'Cuadrilla técnica en ruta inmediata', icon: Zap },
-  { id: 'normal', label: 'Inspección en 24 Horas', desc: 'Visita técnica y diagnóstico programado', icon: Clock },
-  { id: 'preventivo', label: 'Plan Preventivo Continuo', desc: 'Visitas consecutivas y seguimiento conjunto', icon: Calendar },
+  { id: 'urgente', label: 'Atención prioritaria', desc: 'Se coordina según disponibilidad', icon: Zap },
+  { id: 'normal', label: 'Visita de diagnóstico', desc: 'Se agenda en el menor tiempo posible', icon: Clock },
+  { id: 'preventivo', label: 'Plan Preventivo Continuo', desc: 'Visitas periódicas y seguimiento conjunto', icon: Calendar },
 ];
 
-export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQuote }) => {
+export const BudgetCalculator: React.FC<BudgetCalculatorProps> = () => {
   const [selectedSector, setSelectedSector] = useState(0);
   const [selectedNeed, setSelectedNeed] = useState(0);
   const [selectedUrgency, setSelectedUrgency] = useState(1);
 
+  useEffect(() => {
+    const handleSelectSector = (event: Event) => {
+      const customEvent = event as CustomEvent<{ sectorId?: string; sectorLabel?: string }>;
+      const targetIndex = SECTORS.findIndex(
+        (s) =>
+          (customEvent.detail?.sectorId && s.id === customEvent.detail.sectorId) ||
+          (customEvent.detail?.sectorLabel && s.label === customEvent.detail.sectorLabel)
+      );
+      if (targetIndex !== -1) {
+        setSelectedSector(targetIndex);
+      }
+    };
+
+    window.addEventListener('select-calculator-sector', handleSelectSector);
+    return () => window.removeEventListener('select-calculator-sector', handleSelectSector);
+  }, []);
+
   const sector = SECTORS[selectedSector];
   const need = NEEDS[selectedNeed];
   const urgency = URGENCIES[selectedUrgency];
+  const isResidential = sector.id === 'residencial';
 
-  const fullServiceTitle = `${need.label} para ${sector.label} (${urgency.label})`;
-  const fullDetails = `Cotización express generada desde la Calculadora:\n- Sector: ${sector.label}\n- Servicio: ${need.label} (${need.desc})\n- Tiempo de respuesta requerido: ${urgency.label}\nPor favor confirmar disponibilidad de visita técnica y expedición de cotización formal.`;
-
-  const handleGenerate = () => {
-    onGenerateQuote({
-      serviceName: fullServiceTitle,
-      mappedService: need.mappedOption,
-      sector: sector.label,
-      need: need.label,
-      urgency: urgency.label,
-      details: fullDetails,
-    });
-  };
+  const whatsappMessage = isResidential
+    ? `Hola SANIVEX, deseo solicitar servicio para ${sector.label}.\n- Servicio: ${need.label}\n- Modalidad: ${urgency.label}\nQuedo atento para confirmar el precio según las condiciones del lugar.`
+    : `Hola SANIVEX, deseo agendar un diagnóstico sin costo para empresa.\n- Sector: ${sector.label}\n- Servicio: ${need.label}\n- Modalidad: ${urgency.label}`;
+  const whatsappUrl = `https://wa.me/573103387722?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="w-full flex flex-col gap-6 max-w-5xl mx-auto">
@@ -122,8 +131,8 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQu
             <Calculator className="h-4 w-4" />
           </div>
           <div className="flex flex-col text-left">
-            <span className="text-xs font-bold text-white">Cotización Inmediata</span>
-            <span className="text-[11px] text-slate-400 font-light">Sin compromiso ni costo oculto</span>
+            <span className="text-xs font-bold text-white">Diagnóstico sin costo</span>
+            <span className="text-[11px] text-slate-400 font-light">Para empresas</span>
           </div>
         </div>
 
@@ -132,8 +141,8 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQu
             <Clock className="h-4 w-4" />
           </div>
           <div className="flex flex-col text-left">
-            <span className="text-xs font-bold text-white">Respuesta &lt; 24h</span>
-            <span className="text-[11px] text-slate-400 font-light">Asignación técnica en tu ciudad</span>
+            <span className="text-xs font-bold text-white">Respuesta oportuna</span>
+            <span className="text-[11px] text-slate-400 font-light">Rutas programadas en la Región Caribe</span>
           </div>
         </div>
 
@@ -142,8 +151,8 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQu
             <ShieldCheck className="h-4 w-4" />
           </div>
           <div className="flex flex-col text-left">
-            <span className="text-xs font-bold text-white">Normativa INVIMA / BPM</span>
-            <span className="text-[11px] text-slate-400 font-light">Actas válidas ante auditorías</span>
+            <span className="text-xs font-bold text-white">Soporte para auditorías</span>
+            <span className="text-[11px] text-slate-400 font-light">Informe de cada servicio</span>
           </div>
         </div>
       </div>
@@ -178,7 +187,7 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQu
                 1
               </span>
               <span className="text-xs uppercase tracking-wider text-cyan-300 font-bold">
-                Selecciona tu Sector
+                Seleccione su Sector
               </span>
             </div>
 
@@ -309,19 +318,30 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = ({ onGenerateQu
                 {need.label} • {sector.label}
               </span>
               <span className="text-[11px] sm:text-xs text-cyan-300 font-medium leading-snug break-words mt-0.5">
-                Modalidad: {urgency.label} • Diagnóstico técnico oficial
+                Modalidad: {urgency.label}
+              </span>
+              <span className="text-[11px] sm:text-xs text-slate-300/90 font-light leading-snug break-words mt-1">
+                {isResidential
+                  ? 'El precio final depende del área, el nivel de infestación y las condiciones del lugar, y se confirma antes del servicio.'
+                  : 'Su caso requiere una visita. El diagnóstico para empresas es sin costo.'}
               </span>
             </div>
           </div>
 
           <div className="w-full md:w-auto flex flex-col sm:flex-row items-center gap-3 shrink-0">
-            <button
-              onClick={handleGenerate}
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="w-full sm:w-auto py-3.5 px-7 rounded-xl hero-primary-btn font-extrabold text-xs sm:text-sm tracking-wider uppercase transition-all shadow-[0_4px_25px_rgba(97,218,251,0.4)] active:scale-95 flex items-center justify-center gap-2.5 cursor-pointer text-white"
             >
-              <span>Generar cotización ahora</span>
+              <span>
+                {isResidential
+                  ? 'SOLICITAR SERVICIO POR WHATSAPP'
+                  : 'AGENDAR DIAGNÓSTICO SIN COSTO'}
+              </span>
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
           </div>
         </div>
       </div>

@@ -12,25 +12,27 @@ const ZONES = [
   {
     id: 'electric',
     icon: Zap,
-    tabLabel: 'Redes y Racks Eléctricos',
-    dangerLevel: '95% Crítico',
+    tabLabel: 'Redes y racks eléctricos',
+    dangerLevel: 'Riesgo alto',
+    riskLabel: 'Alto',
     dangerColor: 'text-red-800 bg-red-50 border-red-200',
     title: 'Protección Mecánica de Redes y Tableros',
     subtitle: 'Mitigación Progresiva de Riesgos Eléctricos',
     threat:
-      'Los roedores roen permanentemente cables de potencia y fibra óptica para desgastar sus incisivos, provocando paradas imprevistas de planta y conatos de incendio.',
+      'Los roedores roen cables de potencia y fibra óptica, lo que puede causar paradas de planta y riesgo de incendio.',
     solution:
-      'Instalación de barreras físicas mecánicas en pasamuros, mallas de acero inoxidable y repelentes electrostáticos en bandejas portacables.',
+      'Sellado de pasamuros y bandejas portacables con malla de acero inoxidable y barreras físicas.',
     imageSrc: '/images/cards/card_blindaje_roedores.jpg',
     actionLabel: 'Proteger Redes Eléctricas',
     serviceKey: 'Control de Roedores - Redes y Cables',
-    badges: ['Reducción de Riesgos', 'Norma RETIE', 'Mallas Inox'],
+    badges: ['Reducción de riesgos', 'Coordinado con su área eléctrica', 'Mallas inox'],
   },
   {
     id: 'warehouse',
     icon: Building2,
-    tabLabel: 'Bodegas y Materias Primas',
-    dangerLevel: '90% Sanitario',
+    tabLabel: 'Bodegas y materias primas',
+    dangerLevel: 'Riesgo alto',
+    riskLabel: 'Alto',
     dangerColor: 'text-amber-800 bg-amber-50 border-amber-200',
     title: 'Control Estructural en Silos y Almacenes',
     subtitle: 'Protección de Inventario y Cadena de Suministro',
@@ -46,8 +48,9 @@ const ZONES = [
   {
     id: 'perimeter',
     icon: Lock,
-    tabLabel: 'Perímetros y Alcantarillado',
-    dangerLevel: '85% Invasión Externa',
+    tabLabel: 'Perímetros y alcantarillado',
+    dangerLevel: 'Riesgo medio',
+    riskLabel: 'Medio',
     dangerColor: 'text-purple-800 bg-purple-50 border-purple-200',
     title: 'Cebado Georreferenciado y Trazabilidad QR',
     subtitle: 'Dispositivos Inviolables de Doble Seguridad',
@@ -58,7 +61,7 @@ const ZONES = [
     imageSrc: '/images/cards/card_cebo_qr.jpg',
     actionLabel: 'Ver Estaciones QR Inviolables',
     serviceKey: 'Control de Roedores - Cebado Técnico',
-    badges: ['Llave Inviolable', 'Monitoreo QR 24/7', 'Protección para Mascotas'],
+    badges: ['Llave Inviolable', 'Monitoreo QR Digital', 'Protección para Mascotas'],
   },
 ];
 
@@ -110,7 +113,7 @@ export const RodentsRiskInspector: React.FC<RodentsRiskInspectorProps> = ({ onOp
           <div className="flex flex-col items-start text-left">
             <div className={`inline-flex items-center gap-2 px-3 py-1 rounded-full border text-[11px] font-semibold mb-3 shadow-xs ${current.dangerColor}`}>
               <AlertTriangle className="h-3 w-3 shrink-0" />
-              <span>Nivel de Riesgo: {current.dangerLevel}</span>
+              <span>Nivel de riesgo: {current.riskLabel}</span>
             </div>
 
             <h3 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#09111c] tracking-tight leading-snug">
@@ -149,11 +152,6 @@ export const RodentsRiskInspector: React.FC<RodentsRiskInspectorProps> = ({ onOp
                   {b}
                 </span>
               ))}
-            </div>
-
-            <div className="mt-5 flex items-center gap-2 text-[11px] text-slate-500 font-normal">
-              <CheckCircle2 className="h-3.5 w-3.5 text-blue-600 shrink-0" />
-              <span>Inspección técnica inicial y plan progresivo sujeto a consecutividad y seguimiento conjunto.</span>
             </div>
           </div>
 

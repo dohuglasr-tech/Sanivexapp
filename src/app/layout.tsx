@@ -30,11 +30,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL("https://sanivex.com.co"),
   title: {
-    default: "Sanivex | Control de Plagas, Fumigación y Sanidad Ambiental",
+    default: "Sanivex | Manejo Integrado de Plagas y Sanidad Ambiental en Barranquilla",
     template: "%s | Sanivex",
   },
   description:
-    "Expertos en Manejo Integrado de Plagas (MIP), desratización, desinsectación, control de termitas y desinfección hospitalaria y corporativa en Colombia. Certificación INVIMA y BPM con respuesta en menos de 24 horas.",
+    "Manejo Integrado de Plagas para empresas y hogares en Barranquilla y la Región Caribe: control de roedores, cucarachas y otros insectos, aves y termitas, y desinfección ambiental. Una alternativa técnica a la fumigación tradicional. Concepto sanitario vigente.",
   keywords: [
     "control de plagas",
     "control de plagas colombia",
@@ -50,8 +50,8 @@ export const metadata: Metadata = {
     "control de termitas",
     "exclusion de palomas",
     "sanitizacion institucional",
-    "desinfeccion quirurgica",
-    "normatividad BPM INVIMA",
+    "desinfeccion ambiental",
+    "normatividad sanitaria BPM",
     "bioseguridad empresarial",
   ],
   authors: [{ name: "Sanivex Sanidad Ambiental", url: "https://sanivex.com.co" }],
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Sanivex | Control de Plagas, Fumigación y Sanidad Ambiental",
+    title: "Sanivex | Manejo Integrado de Plagas y Sanidad Ambiental en Barranquilla",
     description:
       "Tu operación segura, nuestra razón de ser. Soluciones avanzadas en bioseguridad, control de vectores y sanidad ambiental institucional y corporativa en Colombia.",
     url: "https://sanivex.com.co",
@@ -84,7 +84,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Sanivex | Control de Plagas, Fumigación y Sanidad Ambiental",
+    title: "Sanivex | Manejo Integrado de Plagas y Sanidad Ambiental en Barranquilla",
     description:
       "Tu operación segura, nuestra razón de ser. Soluciones avanzadas en bioseguridad y control de vectores en Colombia.",
     images: ["/logos/Logo Sanivex-09.png"],
@@ -131,7 +131,7 @@ const jsonLd = {
       "image": "https://sanivex.com.co/logos/Logo%20Sanivex-09.png",
       "description":
         "Tu operación segura, nuestra razón de ser. Soluciones avanzadas en bioseguridad, control de vectores y sanidad ambiental institucional y corporativa en Colombia.",
-      "telephone": "+573009123456",
+      "telephone": "+573103387722",
       "email": "ventas@sanivex.com.co",
       "priceRange": "$$",
       "address": {
@@ -171,7 +171,7 @@ const jsonLd = {
         "https://www.instagram.com/sanivex.co",
         "https://www.linkedin.com/company/sanivex/",
         "https://www.facebook.com/sanivex/",
-        "https://wa.me/573009123456"
+        "https://wa.me/573103387722"
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -183,7 +183,7 @@ const jsonLd = {
               "@type": "Service",
               "name": "Manejo Integrado de Plagas (MIP)",
               "description":
-                "Protocolo técnico preventivo en 3 fases continuas según normativas BPM e INVIMA."
+                "Protocolo técnico preventivo en 3 fases continuas según normativas sanitarias y BPM."
             }
           },
           {
@@ -228,7 +228,7 @@ const jsonLd = {
               "@type": "Service",
               "name": "Sanitización y Desinfección de Alto Nivel",
               "description":
-                "Nebulización en frío y desinfección grado quirúrgico contra virus, bacterias y hongos."
+                "Nebulización en frío y desinfección ambiental contra virus, bacterias y hongos."
             }
           }
         ]

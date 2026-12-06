@@ -21,20 +21,20 @@ interface AboutSanivexProps {
 const PILLARS = [
   {
     id: 'normativo',
-    title: 'Cumplimiento Normativo Internacional',
+    title: 'Acompañamiento en auditorías',
     short: 'Normatividad',
     icon: Award,
     description:
-      'Implementación de estándares BPM (Buenas Prácticas de Manufactura), HACCP (Análisis de Peligros y Puntos Críticos de Control), AIB International y BRC.',
-    tags: ['BPM', 'HACCP', 'AIB International', 'BRC'],
+      'Apoyamos el componente de control de plagas de sus programas BPM (Res. 2674 de 2013), HACCP, AIB International y BRCGS, con informes y soportes de cada servicio.',
+    tags: ['BPM', 'HACCP', 'AIB International', 'BRCGS'],
     color: 'from-sky-500/20 to-blue-600/10',
     borderColor: 'border-sky-500/40',
-    badgeText: 'Acompañamiento en Auditorías',
+    badgeText: '',
   },
   {
     id: 'insumos',
     title: 'Insumos de Grado Sanitario',
-    short: 'Insumos Grado Sanitario',
+    short: 'Productos con registro vigente',
     icon: Leaf,
     description:
       'Utilización exclusiva de rodenticidas e insecticidas avanzados, aprobados por el Ministerio de Salud y diseñados para generar el menor impacto ambiental posible.',
@@ -49,8 +49,8 @@ const PILLARS = [
     short: 'Plataforma & Analítica',
     icon: Activity,
     description:
-      'Plataforma tecnológica con acceso 24/7 a trazabilidad de servicios, mapas de calor, análisis de tendencias y verificación de planes de acción.',
-    tags: ['Acceso 24/7', 'Mapas de Calor', 'Tendencias', 'Trazabilidad Digital'],
+      'Plataforma tecnológica con acceso en línea a trazabilidad de servicios, mapas de calor, análisis de tendencias y verificación de planes de acción.',
+    tags: ['Acceso en Línea', 'Mapas de Calor', 'Tendencias', 'Trazabilidad Digital'],
     color: 'from-cyan-500/20 to-sky-600/10',
     borderColor: 'border-cyan-500/40',
     badgeText: 'Portal en Tiempo Real',
@@ -94,33 +94,32 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
           {/* Statement Paragraphs */}
           <div className="flex flex-col gap-2.5 relative z-10">
             <p className="text-xs sm:text-[13px] text-slate-100 leading-relaxed font-normal">
-              Es una compañía especializada en <span className="text-white font-semibold underline decoration-cyan-400/40 underline-offset-2">Sanidad Ambiental y Control Integrado de Plagas (MIP)</span>, dedicada a la protección integral de entornos corporativos, industriales, comerciales y residenciales.
+              SANIVEX S.A.S. es una empresa de Barranquilla especializada en Manejo Integrado de Plagas y sanidad ambiental para empresas comerciales, industriales e institucionales, y también para hogares y conjuntos residenciales.
             </p>
 
             <p className="text-xs sm:text-[13px] text-slate-200/90 leading-relaxed font-light">
-              Diseñamos ecosistemas de protección preventivos, inteligentes y personalizados, garantizando la continuidad operativa y la bioseguridad en cada espacio.
+              Nuestro punto de partida es la normativa sanitaria y los estándares que su operación debe cumplir. Sobre esa base combinamos experiencia de campo, análisis de los datos de monitoreo y búsqueda permanente de soluciones actualizadas (barreras de exclusión, trampas de luz UV, cebos de baja toxicidad) para aportar valor a sus procesos.
             </p>
 
-            <div className="p-3 rounded-xl bg-gradient-to-r from-blue-950/90 to-[#0e1d33]/90 border border-cyan-400/35 text-xs sm:text-[12.5px] leading-relaxed shadow-sm">
-              <span className="font-bold text-white tracking-wide">Tu operación segura, nuestra razón de ser</span>
-              <span className="text-slate-200">, nos posicionamos como un aliado estratégico que combina precisión técnica, conciencia biológica y tecnología de vanguardia.</span>
-            </div>
+            <p className="p-3 rounded-xl bg-gradient-to-r from-blue-950/90 to-[#0e1d33]/90 border border-cyan-400/35 text-xs sm:text-[12.5px] leading-relaxed shadow-sm text-slate-100">
+              No ofrecemos fumigaciones aisladas ni resultados mágicos. Ofrecemos acompañamiento técnico, recomendaciones claras y mejora continua.
+            </p>
           </div>
 
-          {/* Subsection: Máximos Estándares y Respaldo Técnico */}
+          {/* Subsection: Respaldo Técnico */}
           <div className="flex flex-col gap-2.5 relative z-10 pt-3 border-t border-white/15">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
               <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                 <Target className="h-3.5 w-3.5 text-cyan-300" />
-                Máximos Estándares y Respaldo Técnico
+                RESPALDO TÉCNICO
               </h3>
               <span className="text-[10px] text-cyan-200 font-semibold">
-                Protocolos Internacionales
+                Normativa y estándares
               </span>
             </div>
 
             <p className="text-[11px] sm:text-xs text-slate-200/90 leading-relaxed font-light">
-              Cada especialista de <strong className="text-white font-semibold">SANIVEX</strong> opera bajo estrictos protocolos internacionales y capacitación técnica continua, garantizando un servicio de alta eficiencia adaptado a los marcos normativos más rigurosos:
+              Operamos con concepto sanitario vigente y conforme a la normativa sanitaria colombiana. Nuestro equipo trabaja con protocolos documentados y capacitación continua.
             </p>
 
             {/* Interactive Pillar Selector Tabs */}
@@ -156,9 +155,11 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
                     {current.title}
                   </span>
                 </div>
-                <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold shrink-0 self-start sm:self-auto">
-                  {current.badgeText}
-                </span>
+                {current.badgeText && (
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 font-semibold shrink-0 self-start sm:self-auto">
+                    {current.badgeText}
+                  </span>
+                )}
               </div>
 
               <p className="text-[11px] sm:text-xs text-slate-200 leading-relaxed font-light">
@@ -166,16 +167,27 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
               </p>
 
               {/* Tags */}
-              <div className="flex flex-wrap gap-1.5 pt-0.5">
-                {current.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="text-[9.5px] sm:text-[10px] px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-slate-200 font-medium"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+              {current.id === 'normativo' ? (
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 pt-0.5 text-[10px] sm:text-[11px] text-slate-300 font-normal">
+                  {current.tags.map((tag, idx) => (
+                    <React.Fragment key={tag}>
+                      {idx > 0 && <span className="text-slate-500">·</span>}
+                      <span>{tag}</span>
+                    </React.Fragment>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1.5 pt-0.5">
+                  {current.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[9.5px] sm:text-[10px] px-2 py-0.5 rounded-md bg-white/10 border border-white/15 text-slate-200 font-medium"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -202,7 +214,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
               Iniciemos el proyecto.
             </h3>
             <p className="text-xs sm:text-[13px] text-slate-200/90 leading-relaxed font-light">
-              El primer paso es un diagnóstico integral de tu operación. Evaluamos tus instalaciones y diseñamos un plan de control progresivo, donde la consecutividad de las visitas y el seguimiento conjunto garantizan resultados sostenibles.
+              El primer paso es un diagnóstico sin costo: una evaluación rápida de las condiciones de su instalación y una conversación con usted y su equipo. Con esa información le enviamos un presupuesto a la medida. La continuidad de las visitas y el trabajo conjunto son los que construyen resultados sostenibles.
             </p>
           </div>
 
@@ -210,7 +222,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
           <div className="flex flex-col gap-2 py-2 border-y border-white/15 text-xs text-slate-200">
             <div className="flex items-center gap-2">
               <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300 shrink-0" />
-              <span>Protocolos certificados bajo normas BPM, HACCP & INVIMA</span>
+              <span>Concepto sanitario vigente y soporte para auditorías</span>
             </div>
             <div className="flex items-center gap-2">
               <Clock className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
@@ -218,7 +230,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
             </div>
             <div className="flex items-center gap-2">
               <ShieldCheck className="h-3.5 w-3.5 text-sky-300 shrink-0" />
-              <span>Mínimo impacto operativo: servicios adaptados a tus turnos de trabajo</span>
+              <span>Mínimo impacto operativo: servicios adaptados a sus turnos de trabajo</span>
             </div>
           </div>
 
@@ -227,7 +239,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
             <div className="font-semibold text-white flex flex-wrap items-center gap-1.5 break-words">
               <span>Fernando Fernández</span>
               <span className="text-slate-400">—</span>
-              <span className="text-cyan-300 font-medium break-words">Gerente Comercial & Operativo</span>
+              <span className="text-cyan-300 font-medium break-words">Gerente</span>
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-slate-200 pt-0.5">
               <a

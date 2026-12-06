@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { Bug, Sparkles, CheckCircle2 } from 'lucide-react';
+import { Bug, Sparkles, ArrowRight } from 'lucide-react';
 
 interface InsectsMatrixProps {
   onOpenQuote?: (serviceName: string) => void;
@@ -15,11 +15,11 @@ const SPECIMENS = [
     scientific: 'Blattella germanica / Periplaneta',
     badge: 'Muy común en gastronomía',
     badgeVariant: 'amber',
-    subtitle: 'Micro-geles de Efecto Cascada',
+    subtitle: 'Geles cebo',
     description:
-      'Control progresivo mediante geles biorracionales apetentes de última generación. Los individuos expuestos transportan el principio activo reduciendo gradualmente la población sin necesidad de suspender operaciones.',
-    techMethod: 'Geles termo-estables + Aspersión focalizada',
-    reentryTime: 'Reingreso Inmediato (Sin Olores Fuertes)',
+      'Geles cebo de baja toxicidad: las cucarachas los consumen y transfieren el ingrediente activo al resto de la colonia, sin necesidad de suspender la operación.',
+    techMethod: 'Geles cebo + tratamiento focalizado cuando se requiera',
+    reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Reducción progresiva comprobada',
     imageSrc: '/images/cards/card_cucarachas.jpg',
     actionLabel: 'Solicitar Tratamiento para Cucarachas',
@@ -35,7 +35,7 @@ const SPECIMENS = [
     description:
       'Protocolo profundo que combina choque térmico con vapor seco sobrecalentado a 180°C para neutralizar ninfas y adultos, complementado con producto micro-encapsulado en zócalos y molduras.',
     techMethod: 'Vapor seco > 180°C + Aspersión residual',
-    reentryTime: '< 3 horas para reocupación de habitaciones',
+    reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Impacto directo en ciclo biológico',
     imageSrc: '/images/cards/card_chinches.jpg',
     actionLabel: 'Solicitar Tratamiento para Chinches',
@@ -51,7 +51,7 @@ const SPECIMENS = [
     description:
       'Dispositivos con tubos UV con protección inastillable (shatterproof) y láminas adhesivas con feromonas de atracción. Monitoreo constante sin dispersión ni contaminación en áreas de procesamiento.',
     techMethod: 'Atracción UV + Adhesivo de alta retención',
-    reentryTime: 'Operación continua 24/7',
+    reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Monitoreo y conteo periódico',
     imageSrc: '/images/cards/card_voladores.jpg',
     actionLabel: 'Instalar Lámparas UV Industriales',
@@ -62,6 +62,20 @@ const SPECIMENS = [
 export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOpenQuote }) => {
   const [selectedIdx, setSelectedIdx] = useState(0);
   const current = SPECIMENS[selectedIdx];
+
+  const handleGoToResidentialQuote = () => {
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('select-calculator-sector', {
+          detail: { sectorId: 'residencial' },
+        })
+      );
+      const calcEl = document.getElementById('calculadora');
+      if (calcEl) {
+        calcEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  };
 
   return (
     <div className="w-full flex flex-col gap-4 lg:gap-5">
@@ -131,11 +145,6 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
                 <span className="text-xs font-semibold text-emerald-300 mt-1 block leading-snug break-words">{current.reentryTime}</span>
               </div>
             </div>
-
-            <div className="mt-5 flex items-center gap-2 text-[11px] text-slate-400 font-light">
-              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-              <span>El control efectivo requiere consecutividad en las aplicaciones y seguimiento conjunto a las recomendaciones de higiene.</span>
-            </div>
           </div>
 
           {/* Right Image Feature */}
@@ -153,6 +162,30 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
           </div>
         </div>
       </div>
+
+      {current.id === 'cucarachas' && (
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-r from-[#0d1d1a]/95 via-[#0a1816]/95 to-[#071313]/98 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.45)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
+          <div className="flex flex-col items-start max-w-2xl">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold tracking-wider uppercase text-emerald-300">
+              HOGARES Y CONJUNTOS
+            </span>
+            <h4 className="text-sm sm:text-base font-extrabold text-white mt-1.5">
+              Control de cucarachas sin aspersiones
+            </h4>
+            <p className="mt-1 text-xs text-slate-300/90 leading-relaxed font-light">
+              Usamos geles cebo de baja toxicidad y tratamientos focalizados. En la mayoría de los casos no tiene que desocupar ni sacar sus cosas, puede ver cómo trabajamos y en los días siguientes empieza a notar la reducción de actividad.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleGoToResidentialQuote}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 hover:text-white text-xs font-bold transition-all cursor-pointer shrink-0 active:scale-95"
+          >
+            <span>Calcular valor de referencia</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </button>
+        </div>
+      )}
     </div>
   );
 };

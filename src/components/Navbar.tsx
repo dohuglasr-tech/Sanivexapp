@@ -221,7 +221,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
     {
       id: 'sanitizacion',
       label: 'Sanitización Ambiental',
-      tag: 'Grado Hospitalario',
+      tag: 'Desinfección Ambiental',
       desc: 'Micro-nebulización virucida contra bacterias, hongos y virus.',
       href: '#sanitizacion',
       icon: Sparkles,
@@ -239,7 +239,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
     { label: 'Termitas y Xilófagos', href: '#termitas', desc: 'Inyección profunda y barrera química' },
     { label: 'Sanitización Ambiental', href: '#sanitizacion', desc: 'Nebulización contra virus y bacterias' },
     { label: 'Sobre Sanivex (¿Quiénes somos?)', href: '#sanivex', desc: 'Estándares internacionales BPM/HACCP, equipo y diagnóstico' },
-    { label: 'Contacto & Sedes Nacionales', href: '#contacto', desc: 'Líneas 24/7, gerencia y cobertura en 5 ciudades' },
+    { label: 'Contacto y Cobertura', href: '#contacto', desc: 'Atención directa, gerencia y cobertura en la Región Caribe' },
   ];
 
   const handleLinkClick = (href: string) => {
@@ -348,7 +348,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               {/* 3. WhatsApp Oficial */}
               <a
-                href="https://wa.me/573009123456?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`h-8 w-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 ${
@@ -497,7 +497,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
                   : 'text-slate-200 hover:bg-white/10 hover:text-white hover:shadow-inner'
               }`}
             >
-              Contactanos
+              Contáctenos
             </a>
           </nav>
 
@@ -566,7 +566,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
             {/* 4. WhatsApp Button Oficial (Giro 3D continuo + Enlace directo) */}
             <a
-              href="https://wa.me/573009123456?text=Hola%20SANIVEX,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20sanidad%20ambiental."
+              href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20sanidad%20ambiental."
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-[0_2px_10px_rgba(37,211,102,0.4)] hover:shadow-[0_4px_18px_rgba(37,211,102,0.65)] border border-white/25 transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer"
@@ -731,13 +731,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
                   </div>
 
                   <a
-                    href="https://wa.me/573009123456?text=Hola%20SANIVEX,%20requiero%20atenci%C3%B3n%20urgente%20de%20sanidad."
+                    href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20requiero%20atenci%C3%B3n%20de%20sanidad."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-[11px] font-semibold text-emerald-300 hover:text-white hover:border-emerald-400/60 transition-all cursor-pointer shadow-[0_2px_10px_rgba(16,185,129,0.15)] active:scale-95 shrink-0"
                   >
                     <Phone className="h-3 w-3 text-emerald-400 animate-pulse shrink-0" />
-                    <span>Urgencias 24/7</span>
+                    <span>Atención Directa</span>
                   </a>
                 </div>
               </div>
@@ -894,7 +894,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
             <div className="grid grid-cols-2 gap-2">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/573009123456?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold transition-all active:scale-95 shadow-[0_2px_10px_rgba(37,211,102,0.15)]"
@@ -936,12 +936,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
           {/* Item 7: Phone Direct */}
           <a
-            href="tel:+573009123456"
+            href="tel:+573103387722"
             className={`flex items-center justify-center gap-2 text-xs text-slate-400 font-medium pt-1 hover:text-slate-200 transition-colors ${
               mobileMenuOpen ? 'animate-drawer-stagger-7' : ''
             }`}
           >
-            <Phone className="h-3.5 w-3.5 text-cyan-400" /> Línea directa: +57 300 912 3456
+            <Phone className="h-3.5 w-3.5 text-cyan-400" /> Línea directa: +57 310 338 7722
           </a>
         </div>
       </div>
@@ -1035,7 +1035,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
             </div>
 
             <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-              Ingresa el NIT de tu empresa o el código de tu acta técnica de servicio para consultar trazabilidad, cronogramas y certificaciones sanitarias vigentes.
+              Ingrese el NIT de su empresa o el código de su acta técnica de servicio para consultar trazabilidad, cronogramas y certificaciones sanitarias vigentes.
             </p>
 
             <div className="space-y-3">
@@ -1072,12 +1072,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               <div className="text-center pt-2">
                 <a
-                  href="https://wa.me/573009123456?text=Hola%20Sanivex,%20requiero%20asistencia%20con%20mi%20acta%20técnica%20de%20servicio."
+                  href="https://wa.me/573103387722?text=Hola%20Sanivex,%20requiero%20asistencia%20con%20mi%20acta%20técnica%20de%20servicio."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] text-[#5c7090] hover:underline"
                 >
-                  ¿Necesitas ayuda con tu servicio? Contactar soporte directo vía WhatsApp →
+                  ¿Necesita ayuda con su servicio? Contactar soporte directo vía WhatsApp →
                 </a>
               </div>
             </div>

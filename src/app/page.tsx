@@ -472,13 +472,13 @@ export default function Home() {
       {/* Floating Actions (WhatsApp & Scroll-to-top) */}
       <FloatingActions />
 
-      {/* Mobile Sticky Bottom CTA Bar (Solicitar Presupuesto) */}
+      {/* Mobile Sticky Bottom CTA Bar (Solicitar Visita de Diagnóstico) */}
       <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#060b14]/95 backdrop-blur-xl border-t border-[#5c7090]/30 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-10px_35px_rgba(0,0,0,0.7)] animate-in fade-in duration-300">
         <button
           onClick={() => handleOpenQuote('Cotización General')}
           className="w-full py-3.5 px-6 rounded-xl hero-primary-btn font-black text-xs sm:text-sm tracking-widest uppercase transition-all shadow-[0_4px_20px_rgba(92,112,144,0.4)] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer text-white btn-magnetic"
         >
-          <span>SOLICITAR PRESUPUESTO</span>
+          <span>SOLICITAR VISITA DE DIAGNÓSTICO</span>
           <span className="text-base font-black">→</span>
         </button>
       </div>
@@ -541,7 +541,7 @@ export default function Home() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
                 </span>
-                <span>Especialistas en Manejo y Control de Plagas</span>
+                <span>Manejo Integrado de Plagas · Barranquilla</span>
               </div>
 
               {/* H1 Heading - Cuadrado, Profesional y Destacado en Móvil / Intacto en Web */}
@@ -552,7 +552,7 @@ export default function Home() {
                 style={{ '--hero-delay': '220ms' } as React.CSSProperties}
               >
                 <span className="block">Control de plagas</span>
-                <span className="block text-[#5c7090]">y sanidad ambiental</span>
+                <span className="block text-[#5c7090]">con criterio técnico y normativo</span>
               </h1>
 
               {/* Subtítulo Auténtico Sanivex */}
@@ -562,19 +562,8 @@ export default function Home() {
                 }`}
                 style={{ '--hero-delay': '360ms' } as React.CSSProperties}
               >
-                Tu operación segura, nuestra razón de ser. El control de plagas es un proceso técnico y progresivo: con visitas consecutivas, monitoreo riguroso y seguimiento conjunto a las recomendaciones, logramos un control exhaustivo y sostenible.
+                Nos integramos a su programa de control de plagas como un aliado. Diagnosticamos, monitoreamos y le entregamos recomendaciones claras. Los resultados se construyen visita a visita, con datos y trabajo conjunto.
               </p>
-
-              {/* Red Alert Pill */}
-              <div
-                className={`mt-2.5 sm:mt-3 inline-flex items-center gap-2 px-3 sm:px-4 py-1 rounded-full hero-alert-pill text-[10.5px] sm:text-xs font-medium text-red-200/90 tracking-wide max-w-full flex-wrap hero-enter-item ${
-                  heroMounted ? 'hero-enter-visible' : 'hero-enter-hidden'
-                }`}
-                style={{ '--hero-delay': '480ms' } as React.CSSProperties}
-              >
-                <AlertTriangle className="h-3.5 w-3.5 text-red-400 shrink-0 animate-pulse" />
-                <span className="break-words">¡Alerta de ROEDORES e Insectos en tu área!</span>
-              </div>
 
               {/* Botones de Acción (En desktop: Cotizar y Llamar. En móvil: Llamar en hero y Cotizar sticky abajo) */}
               <div
@@ -588,24 +577,24 @@ export default function Home() {
                   onClick={() => handleOpenQuote('Cotización General')}
                   className="relative overflow-hidden hidden sm:inline-flex py-2.5 sm:py-3 px-6 sm:px-7 rounded-xl hero-primary-btn font-extrabold text-xs sm:text-[13px] tracking-widest uppercase transition-all shadow-[0_4px_20px_rgba(92,112,144,0.4)] active:scale-[0.98] items-center justify-center gap-2.5 cursor-pointer text-white shrink-0 btn-magnetic"
                 >
-                  <span className="relative z-10 break-words">SOLICITAR PRESUPUESTO</span>
+                  <span className="relative z-10 break-words">SOLICITAR VISITA DE DIAGNÓSTICO</span>
                   <span className="relative z-10 font-bold text-sm">→</span>
                   <div className="absolute inset-0 pointer-events-none opacity-30 animate-shimmer-sweep bg-gradient-to-r from-transparent via-white to-transparent" />
                 </button>
 
                 {/* Botón Secundario: Llamar directamente */}
                 <a
-                  href="tel:+573009123456"
+                  href="tel:+573103387722"
                   className="inline-flex w-full sm:w-auto items-center justify-center gap-2 px-4 sm:px-5 py-2.5 sm:py-3 rounded-xl hero-secondary-btn font-bold text-xs sm:text-[13px] tracking-wider uppercase transition-all shadow-lg active:scale-95 cursor-pointer text-[#5c7090] border border-[#5c7090]/40 bg-[#0e1726]/90 hover:bg-[#152338] shrink-0 btn-magnetic"
                 >
                   <Phone className="h-4 w-4 text-[#5c7090] fill-[#5c7090] shrink-0" />
-                  <span className="break-words">Llamar: 300-912-3456</span>
+                  <span className="break-words">LLAMAR: 310 338 7722</span>
                 </a>
               </div>
 
               {/* WhatsApp Helper link */}
               <a
-                href="https://wa.me/573009123456?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-2 sm:mt-2.5 text-[11px] sm:text-[11.5px] text-slate-400 hover:text-[#5c7090] transition-colors inline-flex items-center gap-1.5 cursor-pointer hero-enter-item ${
@@ -613,7 +602,7 @@ export default function Home() {
                 }`}
                 style={{ '--hero-delay': '700ms' } as React.CSSProperties}
               >
-                <span>Puedes comunicarte con nosotros vía <span className="font-semibold text-slate-300">WHATSAPP</span></span>
+                <span>Puede comunicarse con nosotros vía <span className="font-semibold text-slate-300">WHATSAPP</span></span>
                 <span className="font-bold">→</span>
               </a>
 
@@ -625,7 +614,7 @@ export default function Home() {
                 style={{ '--hero-delay': '780ms' } as React.CSSProperties}
               >
                 <span className="text-[11px] sm:text-[11.5px] text-slate-300 font-medium">
-                  Conoce más de nuestro trabajo en...
+                  Conozca más de nuestro trabajo en...
                 </span>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <a
@@ -665,7 +654,7 @@ export default function Home() {
                     </svg>
                   </a>
                   <a
-                    href="https://wa.me/573009123456"
+                    href="https://wa.me/573103387722"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500 text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -686,15 +675,15 @@ export default function Home() {
               >
                 <span className="flex items-center gap-1.5 text-slate-300">
                   <ShieldCheck className="h-3.5 w-3.5 text-emerald-400" />
-                  Normatividad BPM & INVIMA
+                  Enfoque MIP
                 </span>
                 <span className="text-white/20 hidden sm:inline">•</span>
                 <span className="flex items-center gap-1.5 text-slate-300">
                   <Sparkles className="h-3.5 w-3.5 text-[#61DAFB]" />
-                  Protocolo Metodológico MIP
+                  Concepto sanitario vigente
                 </span>
                 <span className="text-white/20 hidden sm:inline">•</span>
-                <span className="text-slate-300">Respuesta &lt; 24h</span>
+                <span className="text-slate-300">Informes para auditoría</span>
               </div>
             </div>
 
@@ -773,7 +762,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '240ms' } as React.CSSProperties}
               >
-                Metodología biorracional y preventiva en 3 fases continuas. Minimizamos el uso de químicos nocivos protegiendo tu capital humano y activos críticos.
+                El control de plagas es un proceso, no un evento. Trabajamos en tres fases que se repiten y mejoran en cada ciclo, y aplicamos productos solo cuando el monitoreo muestra que se superó el umbral de acción.
               </p>
             </div>
 
@@ -846,7 +835,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '240ms' } as React.CSSProperties}
               >
-                Manejo técnico escalonado y exclusión física de Rattus norvegicus y Mus musculus. La efectividad depende de la frecuencia del control y del cumplimiento conjunto de las medidas sanitarias y de hermetismo indicadas.
+                Manejo técnico y exclusión física de Rattus norvegicus y Mus musculus. Combinamos monitoreo, cebado en estaciones seguras y sellado de accesos.
               </p>
             </div>
 
@@ -914,7 +903,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '240ms' } as React.CSSProperties}
               >
-                Manejo gradual de cucarachas (Blattodea), hormigas y moscas con geles biorracionales y trampas de monitoreo. La efectividad se consolida con servicios consecutivos y buenas prácticas de orden e higiene.
+                Manejo de cucarachas, hormigas, chinches y moscas con geles cebo, trampas de monitoreo y tratamientos focalizados, apoyados en buenas prácticas de orden e higiene.
               </p>
             </div>
 
@@ -982,7 +971,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '240ms' } as React.CSSProperties}
               >
-                Control ético, disuasivo y no cruento de palomas (Columba livia) en naves industriales y techumbres. Frenamos la corrosión por ácido úrico y riesgos biológicos.
+                Control ético, disuasivo y no cruento de palomas (Columba livia) en naves industriales y techumbres. Reducimos el deterioro por excremento de aves y los riesgos sanitarios asociados.
               </p>
             </div>
 
@@ -1110,7 +1099,7 @@ export default function Home() {
                 style={{ '--motion-delay': '80ms' } as React.CSSProperties}
               >
                 <Sparkles className="h-3 w-3 text-teal-400" />
-                Bioseguridad Grado Quirúrgico & Corporativo
+                Desinfección ambiental
               </div>
               <h2
                 className={`text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight motion-item ${
@@ -1118,7 +1107,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '160ms' } as React.CSSProperties}
               >
-                Sanitización y Desinfección de Alto Nivel
+                Sanitización y desinfección
               </h2>
               <p
                 className={`mt-1 text-xs sm:text-sm text-slate-300 leading-relaxed font-light motion-item ${
@@ -1126,7 +1115,7 @@ export default function Home() {
                 }`}
                 style={{ '--motion-delay': '240ms' } as React.CSSProperties}
               >
-                Ambientes clínicos y corporativos libres de patógenos. Micro-nebulización en frío ULV con desinfectantes certificados de amplio espectro.
+                Reducimos la carga microbiana en ambientes y superficies con micro-nebulización en frío (ULV) y desinfectantes de amplio espectro con registro vigente, como complemento de su protocolo de limpieza.
               </p>
             </div>
 

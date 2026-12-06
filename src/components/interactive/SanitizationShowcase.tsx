@@ -22,41 +22,41 @@ const TREATMENTS = [
     solution:
       'Generación de niebla fría con micro-gotas calibradas de 10 a 30 micras. Cobertura tridimensional sin condensación que protege equipos electrónicos y documentación.',
     techMethod: 'Nebulizador ULV en Frío',
-    reentryTime: '< 2 Horas',
+    reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/sanitization_clean.jpg',
     serviceKey: 'Sanitización - Micro-Nebulización ULV en Frío',
-    badges: ['Gotas 10-30μm', 'Baja Humedad en Racks', 'Norma INVIMA & MinSalud'],
+    badges: ['Gotas 10-30μm', 'Baja Humedad en Racks', 'Productos con registro vigente'],
   },
   {
     id: 'quirurgica',
     icon: Stethoscope,
-    tabLabel: 'Desinfección Quirúrgica',
-    level: 'Grado Hospitalario',
+    tabLabel: 'Áreas clínicas',
+    level: 'Según protocolo del cliente',
     levelColor: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
-    title: 'Desinfección Quirúrgica de Alto Nivel',
+    title: 'Desinfección de Alto Nivel',
     subtitle: 'Protocolos Asépticos en Salas Blancas y Plantas',
     threat:
       'Riesgo crítico de contaminación cruzada microbiana en laboratorios farmacéuticos, centrales de mezclas y líneas de empaque de alimentos perecederos.',
     solution:
       'Aplicación focalizada de amonios cuaternarios de 5ta generación y peróxido acelerado. Acción residual antimicrobiana con certificación para auditorías HACCP/BPM.',
-    techMethod: 'Aspersión Quirúrgica & Frotado',
-    reentryTime: 'Reingreso Inmediato',
+    techMethod: 'Aspersión Focalizada & Frotado',
+    reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/hero_technician.jpg',
-    serviceKey: 'Sanitización - Desinfección Quirúrgica de Alto Nivel',
-    badges: ['5ta Generación', 'Aprobado INVIMA', 'No Corrosivo'],
+    serviceKey: 'Sanitización - Desinfección de Alto Nivel',
+    badges: ['5ta Generación', 'Registro Vigente', 'No Corrosivo'],
   },
   {
     id: 'termonebulizacion',
     icon: Factory,
-    tabLabel: 'Termonebulización Masiva',
-    level: 'Espacios Industriales',
+    tabLabel: 'Termonebulización',
+    level: 'Bodegas altas y áreas específicas',
     levelColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
     title: 'Termonebulización de Grandes Espacios',
     subtitle: 'Penetración Profunda en Alturas y Bodegas',
     threat:
       'Inaccesibilidad manual para desinfectar techumbres, estructuras superiores, silos y áreas de almacenamiento con más de 8 metros de altura libre.',
     solution:
-      'Propulsión de niebla térmica de máxima densidad y suspensión prolongada. Penetración capilar en juntas estructurales y rincones inaccesibles de la infraestructura.',
+      'Contamos con equipos de gran caudal para bodegas de gran altura y equipos portátiles para áreas pequeñas o tratamientos puntuales. El producto y la dosis se eligen según el objetivo del tratamiento.',
     techMethod: 'Termonebulizador Industrial',
     reentryTime: '< 3 Horas',
     imageSrc: '/images/cards/card_blindaje_roedores.jpg',
@@ -182,7 +182,7 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#081219] via-transparent to-transparent opacity-80" />
             <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#081219]/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
-              Bioseguridad Grado Quirúrgico
+              DESINFECCIÓN AMBIENTAL
             </div>
           </div>
         </div>

@@ -28,7 +28,7 @@ export const ServicesDivider: React.FC = () => {
         </div>
 
         <p className="mt-4 text-center text-xs sm:text-[13px] text-slate-400 max-w-lg font-light leading-relaxed">
-          Diseña tu plan de protección a la medida. Selecciona tu sector y obtén una propuesta técnica inmediata sin compromiso.
+          Empresas: agende un diagnóstico sin costo y reciba un presupuesto a la medida. Hogares y conjuntos: obtenga un valor de referencia en tres clics.
         </p>
       </div>
     </div>

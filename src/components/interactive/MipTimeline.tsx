@@ -11,45 +11,54 @@ interface MipTimelineProps {
 const PHASES = [
   {
     id: '01',
-    badge: 'Fase 01 • Diagnóstico',
+    badge: 'FASE 01 • DIAGNÓSTICO',
     badgeVariant: 'blue',
-    title: 'Evaluación y Mapeo Digital',
-    subtitle: 'Inspección No Destructiva de Puntos Ciegos',
+    title: 'Diagnóstico y plan',
+    subtitle: 'Inspección detallada de sus instalaciones',
     description:
-      'Inspección termográfica y mapeo digital de vulnerabilidades estructurales para identificar factores de atracción y refugio.',
-    metric: 'Mapeo Integral',
-    metricLabel: 'Puntos ciegos identificados',
-    deliverables: ['Mapeo de accesos críticos', 'Análisis de vectores en el área', 'Plan de intervención sin paro de planta'],
+      'Recorremos sus instalaciones e identificamos focos, accesos y condiciones que favorecen las plagas. Con esa base definimos con usted las medidas, la frecuencia de visitas y los umbrales de acción, según la normativa que aplica a su operación.',
+    deliverables: [
+      'Focos y refugios identificados',
+      'Accesos y puntos críticos',
+      'Ubicación de dispositivos en plano',
+      'Plan de trabajo acordado',
+    ],
     imageSrc: '/images/hero_technician.jpg',
     actionLabel: 'Consultar Diagnóstico Inicial',
     serviceKey: 'MIP - Fase Diagnóstico',
   },
   {
     id: '02',
-    badge: 'Fase 02 • Monitoreo',
+    badge: 'FASE 02 • MONITOREO',
     badgeVariant: 'amber',
-    title: 'Conservación Activa y Monitoreo',
-    subtitle: 'Protección de Infraestructura y Redes Críticas',
+    title: 'Ejecución y monitoreo',
+    subtitle: 'Cada visita deja un registro',
     description:
-      'Monitoreo técnico de bandejas eléctricas y maquinaria pesada con dispositivos de captura digital y trazabilidad preventiva.',
-    metric: 'Mínimo Impacto',
-    metricLabel: 'Operatividad continua',
-    deliverables: ['Cebado técnico inviolable', 'Monitoreo preventivo periódico', 'Protección de racks y tableros'],
+      'Instalamos y revisamos los dispositivos de monitoreo, aplicamos tratamientos focalizados solo cuando se justifican y registramos cada hallazgo. Usted consulta los informes en el Portal de Clientes.',
+    deliverables: [
+      'Revisión de dispositivos',
+      'Tratamientos focalizados',
+      'Registro de hallazgos',
+      'Informe de cada servicio',
+    ],
     imageSrc: '/images/cards/card_blindaje_roedores.jpg',
     actionLabel: 'Conocer Tecnología de Monitoreo',
     serviceKey: 'MIP - Fase Monitoreo',
   },
   {
     id: '03',
-    badge: 'Fase 03 • Normatividad',
+    badge: 'FASE 03 • MEJORA',
     badgeVariant: 'emerald',
-    title: 'Control Normativo y Certificación',
-    subtitle: 'Cumplimiento Estricto BPM, HACCP & INVIMA',
+    title: 'Análisis y mejora continua',
+    subtitle: 'Decisiones con datos',
     description:
-      'Acompañamiento técnico y documental ante autoridades y Secretarías de Salud con actas digitales, fichas técnicas y protocolos certificados.',
-    metric: 'Soporte Técnico',
-    metricLabel: 'Alineación BPM & HACCP',
-    deliverables: ['Actas digitales al instante', 'Fichas técnicas con código QR', 'Certificado oficial de sanidad ambiental'],
+      'Analizamos las tendencias del monitoreo, ajustamos el plan y le proponemos mejoras estructurales, de higiene o tecnológicas. Sus equipos de orden, limpieza y mantenimiento son parte del resultado: por eso trabajamos en conjunto.',
+    deliverables: [
+      'Tendencias por zona',
+      'Recomendaciones priorizadas',
+      'Ajuste del plan',
+      'Soporte para sus auditorías',
+    ],
     imageSrc: '/images/sanitization_clean.jpg',
     actionLabel: 'Solicitar Asesoría Normativa',
     serviceKey: 'MIP - Fase Normatividad',
@@ -88,7 +97,7 @@ export const MipTimeline: React.FC<MipTimelineProps> = ({ onOpenQuote: _onOpenQu
                   {phase.title}
                 </span>
                 <span className={`text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold mt-0.5 leading-tight break-words ${isActive ? 'text-cyan-300' : 'text-slate-400'}`}>
-                  {idx === 0 ? 'Fase 01 • Diagnóstico' : idx === 1 ? 'Fase 02 • Monitoreo' : 'Fase 03 • Normatividad'}
+                  {phase.badge}
                 </span>
               </div>
               {isActive && (
@@ -125,22 +134,13 @@ export const MipTimeline: React.FC<MipTimelineProps> = ({ onOpenQuote: _onOpenQu
               {current.description}
             </p>
 
-            {/* Metric highlight box */}
-            <div className="mt-4 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 py-2.5 px-3.5 sm:px-4 rounded-xl bg-[#060e18]/90 border border-white/15 w-full max-w-md shadow-inner">
-              <div className="flex flex-col shrink-0">
-                <span className="text-xl sm:text-2xl font-black text-cyan-300 tracking-tight leading-none break-words">
-                  {current.metric}
-                </span>
-                <span className="text-[10px] sm:text-xs text-slate-300 font-normal break-words">
-                  {current.metricLabel}
-                </span>
-              </div>
-              <div className="h-8 w-px bg-white/10 hidden sm:block ml-auto mr-2" />
-              <div className="flex flex-col gap-1 text-[11px] text-slate-200 min-w-0 flex-1">
-                {current.deliverables.slice(0, 2).map((item, i) => (
+            {/* Phase deliverables list box */}
+            <div className="mt-4 py-3 px-3.5 sm:px-4 rounded-xl bg-[#060e18]/90 border border-white/15 w-full max-w-xl shadow-inner">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-[11px] sm:text-xs text-slate-200">
+                {current.deliverables.map((item, i) => (
                   <span key={i} className="flex items-center gap-1.5 min-w-0">
-                    <CheckCircle2 className="h-3 w-3 text-cyan-400 shrink-0" />
-                    <span className="truncate">{item}</span>
+                    <CheckCircle2 className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
+                    <span className="leading-snug">{item}</span>
                   </span>
                 ))}
               </div>
@@ -149,7 +149,7 @@ export const MipTimeline: React.FC<MipTimelineProps> = ({ onOpenQuote: _onOpenQu
             {/* Guarantee and protocol notice */}
             <div className="mt-5 flex items-center gap-2 text-[11px] text-slate-400 font-light">
               <ShieldCheck className="h-3.5 w-3.5 text-cyan-400 shrink-0" />
-              <span>Respuesta técnica oportuna y plan progresivo con seguimiento conjunto.</span>
+              <span>Plan acordado con su equipo desde el primer día.</span>
             </div>
           </div>
 

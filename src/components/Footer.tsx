@@ -6,13 +6,10 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
   ShieldCheck,
-  Award,
   Sparkles,
   ArrowRight,
   MessageCircle,
-  FileCheck2,
 } from 'lucide-react';
 
 interface FooterProps {
@@ -38,13 +35,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
         <div className="relative z-10 text-center md:text-left max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-[11px] font-semibold text-cyan-300 mb-2">
             <Sparkles className="h-3 w-3 text-cyan-400" />
-            Bioseguridad & Diagnóstico Sin Costo
+            Diagnóstico sin costo para empresas
           </div>
           <h3 className="text-lg sm:text-xl md:text-2xl font-extrabold text-white tracking-tight leading-tight">
-            ¿Listo para iniciar un plan de control exhaustivo y profesional?
+            ¿Revisamos juntos su programa de control de plagas?
           </h3>
           <p className="mt-1 text-xs sm:text-[13px] text-slate-300/85 font-light leading-relaxed">
-            Atención técnica especializada para industrias, plantas de alimentos y hogares con diagnósticos progresivos y actas certificadas.
+            Agende una visita de diagnóstico sin costo. Evaluamos las condiciones de su instalación, conversamos con su equipo y le enviamos un presupuesto a la medida de lo que necesita.
+            <span className="block mt-1">
+              ¿Es para su hogar o conjunto? Calcule un valor de referencia en el cotizador.
+            </span>
           </p>
         </div>
 
@@ -53,16 +53,16 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             onClick={() => onOpenQuote('Diagnóstico General desde Footer')}
             className="w-full sm:w-auto py-3 px-5 sm:px-6 rounded-xl hero-primary-btn font-extrabold text-xs sm:text-[13px] tracking-wider uppercase transition-all shadow-[0_4px_20px_rgba(97,218,251,0.35)] active:scale-95 flex items-center justify-center gap-2 cursor-pointer text-white"
           >
-            <span>SOLICITAR DIAGNÓSTICO</span>
+            <span>AGENDAR DIAGNÓSTICO SIN COSTO</span>
             <ArrowRight className="h-4 w-4" />
           </button>
 
           <a
-            href="tel:+573009123456"
+            href="tel:+573103387722"
             className="w-full sm:w-auto py-3 px-4 rounded-xl hero-secondary-btn font-bold text-xs sm:text-[13px] tracking-wide uppercase transition-all border border-[#5c7090]/40 bg-[#0e1726]/90 hover:bg-[#152338] text-slate-200 flex items-center justify-center gap-2 cursor-pointer"
           >
             <Phone className="h-3.5 w-3.5 text-cyan-400" />
-            <span>300-912-3456</span>
+            <span>310 338 7722</span>
           </a>
         </div>
       </div>
@@ -88,7 +88,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             </div>
 
             <p className="text-xs sm:text-[12.5px] text-slate-300/85 leading-relaxed font-light mb-3">
-              Compañía líder en Sanidad Ambiental y Manejo Integrado de Plagas (MIP). Ecosistemas de bioseguridad inteligentes para la continuidad operativa de tu negocio.
+              Empresa especializada en Manejo Integrado de Plagas y sanidad ambiental para empresas y hogares de la Región Caribe.
             </p>
 
             <div className="p-2.5 rounded-xl bg-[#09111e]/90 border border-white/10 text-[11px] sm:text-xs text-slate-300">
@@ -96,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
                 Tu operación segura, nuestra razón de ser.
               </span>
               <span className="text-slate-400 font-light">
-                Precisión técnica, conciencia biológica y tecnología de vanguardia.
+                Rigor técnico, trabajo conjunto y mejora continua.
               </span>
             </div>
           </div>
@@ -105,15 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
           <div className="pt-2 border-t border-white/10 flex flex-wrap gap-1.5">
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300">
               <ShieldCheck className="h-3 w-3 text-emerald-400" />
-              INVIMA & MinSalud
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300">
-              <Award className="h-3 w-3 text-cyan-400" />
-              BPM & HACCP
-            </span>
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-[10px] text-slate-300">
-              <FileCheck2 className="h-3 w-3 text-sky-400" />
-              AIB & BRC
+              Concepto sanitario vigente
             </span>
           </div>
 
@@ -160,7 +152,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
                 </svg>
               </a>
               <a
-                href="https://wa.me/573009123456"
+                href="https://wa.me/573103387722"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500 text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -183,11 +175,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
           <ul className="flex flex-col gap-1 text-xs text-slate-300/90 font-light">
             {[
               { label: 'Manejo Integrado de Plagas (MIP)', href: '#mip' },
-              { label: 'Control Avanzado de Roedores', href: '#roedores' },
+              { label: 'Control de Roedores', href: '#roedores' },
               { label: 'Control Integral de Insectos', href: '#insectos' },
               { label: 'Exclusión y Manejo de Aves', href: '#aves' },
               { label: 'Control de Termitas & Xilófagos', href: '#termitas' },
-              { label: 'Sanitización Quirúrgica & ULV', href: '#sanitizacion' },
+              { label: 'Sanitización y Desinfección', href: '#sanitizacion' },
               { label: 'Perfil Institucional ¿Sanivex?', href: '#sanivex' },
             ].map((item) => (
               <li key={item.href}>
@@ -203,31 +195,20 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
           </ul>
         </div>
 
-        {/* Columna 3 (lg:col-span-2): Cobertura Nacional */}
+        {/* Columna 3 (lg:col-span-2): Cobertura */}
         <div className="lg:col-span-2 flex flex-col gap-2">
           <h4 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider flex items-center gap-1.5 mb-1">
             <MapPin className="h-3.5 w-3.5 text-cyan-400" />
-            Sedes Nacionales
+            SEDE Y COBERTURA
           </h4>
 
           <div className="flex flex-col gap-1.5 text-xs text-slate-300 font-light">
-            {[
-              { city: 'Bogotá D.C.', tag: 'Sede Principal' },
-              { city: 'Medellín', tag: 'Valle de Aburrá' },
-              { city: 'Cali', tag: 'Valle del Cauca' },
-              { city: 'Barranquilla', tag: 'Región Caribe' },
-              { city: 'Bucaramanga', tag: 'Santanderes' },
-            ].map((sede) => (
-              <div key={sede.city} className="flex flex-col">
-                <span className="font-medium text-slate-200 text-xs">{sede.city}</span>
-                <span className="text-[10px] text-slate-400">{sede.tag}</span>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-auto pt-2 flex items-center gap-1.5 text-[11px] text-cyan-300 font-medium">
-            <Clock className="h-3.5 w-3.5 shrink-0" />
-            <span>Emergencias 24/7 en Planta</span>
+            <div className="flex flex-col">
+              <span className="font-medium text-slate-200 text-xs">Barranquilla — Sede principal</span>
+              <span className="text-[10.5px] text-slate-400 leading-relaxed mt-1">
+                Rutas programadas: Santa Marta · Aracataca · Cartagena · Sincelejo · Montería
+              </span>
+            </div>
           </div>
         </div>
 
@@ -242,7 +223,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             {/* Gerencia Comercial */}
             <div className="p-2.5 rounded-xl bg-white/5 border border-white/10 flex flex-col gap-1">
               <span className="text-[10px] uppercase font-bold text-cyan-300 tracking-wider">
-                Gerencia Comercial & Operativa
+                GERENCIA
               </span>
               <span className="font-semibold text-white">Fernando Fernández</span>
               <a
@@ -264,14 +245,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             {/* Central Telefónica */}
             <div className="flex flex-col gap-1 text-[11.5px]">
               <a
-                href="tel:+573009123456"
-                className="hover:text-white transition-colors flex items-center gap-1.5 text-slate-300"
-              >
-                <Phone className="h-3 w-3 text-slate-400 shrink-0" />
-                <span>Línea Nacional: 300-912-3456</span>
-              </a>
-              <a
-                href="https://wa.me/573009123456"
+                href="https://wa.me/573103387722"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-emerald-300 transition-colors flex items-center gap-1.5 text-emerald-400 font-medium"
@@ -292,7 +266,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             &copy; {new Date().getFullYear()} SANIVEX SAS.
           </span>
           <span className="text-white/20 hidden sm:inline">•</span>
-          <span className="text-slate-400">NIT 901.482.195-3</span>
+          <span className="text-slate-400">NIT 902.023.452-7</span>
           <span className="text-white/20 hidden sm:inline">•</span>
           <span>Todos los derechos reservados.</span>
         </div>
@@ -303,13 +277,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             Habeas Data (Ley 1581)
           </span>
           <span className="text-white/20">•</span>
-          <span className="hover:text-slate-200 transition-colors cursor-default">
+          <button
+            type="button"
+            onClick={() => {
+              if (typeof window !== 'undefined') {
+                window.dispatchEvent(new CustomEvent('open-portal-modal'));
+              }
+            }}
+            className="hover:text-cyan-300 transition-colors cursor-pointer"
+          >
             Actas Sanitarias en Línea
-          </span>
-          <span className="text-white/20">•</span>
-          <span className="hover:text-slate-200 transition-colors cursor-default">
-            Resolución MinSalud
-          </span>
+          </button>
         </div>
 
         {/* Right: Official domain link */}

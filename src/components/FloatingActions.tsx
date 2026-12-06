@@ -104,9 +104,9 @@ export const FloatingActions: React.FC = () => {
           {/* Icono Chevron con micro-rebote continuo */}
           <ChevronUp className="h-3.5 w-3.5 stroke-[2.5] animate-chevron-bounce text-cyan-200 group-hover:text-cyan-300 transition-colors" />
 
-          {/* Floating Tooltip Desktop con porcentaje de scroll */}
+          {/* Floating Tooltip Desktop */}
           <span className="pointer-events-none absolute right-12 whitespace-nowrap rounded-xl bg-slate-900/95 px-2.5 py-1 text-[11px] font-semibold text-cyan-300 shadow-xl opacity-0 backdrop-blur-md border border-white/10 transition-all duration-200 group-hover:opacity-100 group-hover:-translate-x-1 hidden sm:inline-block">
-            Volver arriba ({Math.round(scrollProgress)}%)
+            Volver arriba
           </span>
         </button>
       </div>

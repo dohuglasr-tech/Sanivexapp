@@ -80,7 +80,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         // Fallback if canvas is unavailable
       }
       toast.success('¡Solicitud de presupuesto enviada con éxito!', {
-        description: 'Un asesor técnico de Sanivex se comunicará contigo en breve.',
+        description: 'Un asesor técnico de Sanivex se comunicará con usted pronto.',
       });
     }
   };
@@ -89,7 +89,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     const text = encodeURIComponent(
       `Hola SANIVEX, solicito cotización para el servicio de *${formData.service}*.\n\nNombre: ${formData.name}\nEmpresa: ${formData.company || 'Particular'}\nCiudad: ${formData.city}\nTeléfono: ${formData.phone}\nDetalles: ${formData.details || 'Por favor contactarme para inspección técnica.'}`
     );
-    return `https://wa.me/573009123456?text=${text}`;
+    return `https://wa.me/573103387722?text=${text}`;
   };
 
   return (
@@ -131,11 +131,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   className="h-6 w-auto object-contain"
                 />
                 <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                  Protege tu Infraestructura
+                  Proteja su Infraestructura
                 </h2>
               </div>
               <p className="mt-1 text-xs sm:text-sm text-slate-400">
-                Nuestros especialistas evaluarán tu caso con estrictos estándares de sanidad ambiental.
+                Nuestros especialistas evaluarán su caso con estrictos estándares de sanidad ambiental.
               </p>
             </div>
 
@@ -227,7 +227,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   <option value="Control de Roedores">Control de Roedores de Importancia Sanitaria</option>
                   <option value="Control de Aves">Control y Exclusión de Aves Urbanas</option>
                   <option value="Control de Termitas">Control Técnico de Termitas y Xilófagos</option>
-                  <option value="Sanitización y Desinfección">Sanitización y Desinfección de Alto Nivel</option>
+                  <option value="Sanitización y Desinfección">Sanitización y Desinfección</option>
                   <option value="Plan Integral Empresa">Plan Integral Corporativo (BPM / HACCP)</option>
                 </select>
               </div>
@@ -240,7 +240,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   rows={3}
                   value={formData.details}
                   onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                  placeholder="Describe brevemente el tipo de instalación, nivel de infestación o urgencia..."
+                  placeholder="Describa brevemente el tipo de instalación, nivel de infestación o necesidad..."
                   className="w-full rounded-2xl bg-slate-950/70 border border-white/10 px-4 py-2.5 text-base sm:text-xs text-white placeholder-slate-500 focus:border-[#5c7090] focus:outline-none focus:ring-1 focus:ring-[#5c7090] transition resize-none"
                 />
               </div>
@@ -255,7 +255,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 ) : (
                   <>
                     <Send className="h-4 w-4" />
-                    <span>Solicitar Presupuesto Inmediato</span>
+                    <span>Solicitar Diagnóstico</span>
                   </>
                 )}
               </button>
@@ -268,7 +268,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             </div>
             <h3 className="text-2xl font-bold text-white mb-2">¡Solicitud Recibida!</h3>
             <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto mb-6">
-              Un especialista técnico de SANIVEX en <strong className="text-[#5c7090]">{formData.city}</strong> se comunicará contigo de inmediato para coordinar la inspección.
+              Un especialista técnico de SANIVEX en <strong className="text-[#5c7090]">{formData.city}</strong> se comunicará con usted para coordinar la inspección.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
