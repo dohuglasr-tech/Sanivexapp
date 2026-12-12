@@ -95,7 +95,7 @@ const BrandLogoInteractive: React.FC<BrandLogoProps> = ({ isLightSection, onNavi
           alt="SANIVEX"
           width={105}
           height={24}
-          priority
+          preload
           fetchPriority="high"
           className="h-5 sm:h-5.5 w-auto object-contain select-none max-w-none"
         />

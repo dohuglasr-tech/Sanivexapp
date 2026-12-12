@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 export function AnalyticsClicks() {
   useEffect(() => {
     const handleClick = (event: MouseEvent) => {
-      const target = event.target as HTMLElement | null;
+      const target = event.target as Element | null;
       const anchor = target?.closest('a');
       if (!anchor) return;
 

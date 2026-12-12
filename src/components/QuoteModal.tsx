@@ -66,17 +66,19 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
     try {
       // Attempt to save to Supabase "leads" or "cotizaciones" table
-      await supabase.from('cotizaciones').insert([
-        {
-          nombre: formData.name,
-          empresa: formData.company,
-          telefono: formData.phone,
-          ciudad: formData.city,
-          servicio: formData.service,
-          detalles: detailsWithAttribution,
-          created_at: new Date().toISOString(),
-        },
-      ]);
+      if (supabase) {
+        await supabase.from('cotizaciones').insert([
+          {
+            nombre: formData.name,
+            empresa: formData.company,
+            telefono: formData.phone,
+            ciudad: formData.city,
+            servicio: formData.service,
+            detalles: detailsWithAttribution,
+            created_at: new Date().toISOString(),
+          },
+        ]);
+      }
     } catch {
       // Non-blocking fallback if table not yet created
     } finally {

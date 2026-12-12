@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Poppins, Montserrat } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
@@ -263,7 +264,9 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
-        <AttributionTracker />
+        <Suspense fallback={null}>
+          <AttributionTracker />
+        </Suspense>
         <AnalyticsClicks />
         {children}
         <Toaster richColors position="top-right" theme="dark" />
