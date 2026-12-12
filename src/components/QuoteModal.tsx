@@ -105,15 +105,18 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 
       let redirected = false;
-      const goToGracias = () => {
+      let fallbackTimer: ReturnType<typeof setTimeout> | undefined;
+      const goToGracias = (): void => {
         if (redirected) return;
         redirected = true;
-        clearTimeout(fallbackTimer);
+        if (fallbackTimer !== undefined) {
+          clearTimeout(fallbackTimer);
+        }
         onClose();
         router.push('/gracias');
       };
 
-      const fallbackTimer = setTimeout(goToGracias, 400);
+      fallbackTimer = setTimeout(goToGracias, 400);
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({
         event: 'generate_lead',
