@@ -216,7 +216,7 @@ export const ScrollDots: React.FC = () => {
     <aside
       aria-label="Navegación rápida de servicios y secciones"
       onMouseEnter={() => setIsVisible(true)}
-      className={`fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-1.5 p-2 rounded-full backdrop-blur-2xl transition-all duration-300 ease-out select-none ${
+      className={`fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-40 hidden lg:flex flex-col items-center gap-1.5 p-2 rounded-full transition-all duration-300 ease-out select-none ${
         isVisible
           ? 'opacity-100 translate-x-0 pointer-events-auto shadow-[0_15px_45px_rgba(0,0,0,0.65)]'
           : 'opacity-0 translate-x-8 pointer-events-none'
@@ -242,7 +242,7 @@ export const ScrollDots: React.FC = () => {
           >
             {/* Liquid Glass Tooltip on left */}
             <div
-              className={`pointer-events-none absolute right-12 rounded-xl px-3 py-1.5 opacity-0 backdrop-blur-xl border transition-all duration-200 group-hover:opacity-100 group-hover:-translate-x-1 whitespace-nowrap flex flex-col items-start z-50 shadow-2xl ${
+              className={`pointer-events-none absolute right-12 rounded-xl px-3 py-1.5 opacity-0 border transition-all duration-200 group-hover:opacity-100 group-hover:-translate-x-1 whitespace-nowrap flex flex-col items-start z-50 shadow-2xl ${
                 isLightSection
                   ? 'bg-white/95 border-slate-200/80 shadow-[0_10px_30px_rgba(0,0,0,0.15)] text-slate-800'
                   : 'bg-[#060e1c]/95 border-white/15 shadow-[0_15px_35px_rgba(0,0,0,0.6)] text-white'

@@ -11,6 +11,7 @@ import {
   ArrowRight,
   MessageCircle,
 } from 'lucide-react';
+import { INSTAGRAM, WHATSAPP_BASE } from '@/lib/links';
 
 interface FooterProps {
   onOpenQuote: (serviceName?: string) => void;
@@ -27,10 +28,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
   return (
     <div className="w-full h-full flex flex-col justify-between max-w-7xl mx-auto py-2 lg:py-0">
       {/* Top Pre-Footer Banner: Call to Action de Alta Conversión */}
-      <div className="rounded-2xl bg-gradient-to-r from-[#0c182b] via-[#10223d] to-[#0c182b] border border-cyan-500/30 p-4 sm:p-6 backdrop-blur-xl shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 mb-4 sm:mb-6">
+      <div className="rounded-2xl bg-gradient-to-r from-[#0c182b] via-[#10223d] to-[#0c182b] border border-cyan-500/30 p-4 sm:p-6 shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-4 mb-4 sm:mb-6">
         {/* Glow ambient accent */}
-        <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-cyan-400/20 blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
+        <div className="absolute -top-12 -left-12 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.22)_0%,transparent_70%)] pointer-events-none" />
+        <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.22)_0%,transparent_70%)] pointer-events-none" />
 
         <div className="relative z-10 text-center md:text-left max-w-2xl">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full liquid-pill text-[11px] font-semibold text-cyan-300 mb-2">
@@ -116,7 +117,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             </span>
             <div className="flex items-center gap-2">
               <a
-                href="https://www.instagram.com/sanivex.co"
+                href={INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -128,31 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
                 </svg>
               </a>
               <a
-                href="https://www.linkedin.com/company/sanivex/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-[#0077b5] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
-                title="LinkedIn Oficial"
-                aria-label="LinkedIn Oficial"
-              >
-                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                </svg>
-              </a>
-              <a
-                href="https://www.facebook.com/sanivex/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 hover:border-blue-600/50 hover:bg-[#1877f2] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
-                title="Facebook Oficial"
-                aria-label="Facebook Oficial"
-              >
-                <svg className="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24">
-                  <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
-                </svg>
-              </a>
-              <a
-                href="https://wa.me/573103387722"
+                href={WHATSAPP_BASE}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="h-7 w-7 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500 text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -245,7 +222,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenQuote }) => {
             {/* Central Telefónica */}
             <div className="flex flex-col gap-1 text-[11.5px]">
               <a
-                href="https://wa.me/573103387722"
+                href={WHATSAPP_BASE}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hover:text-emerald-300 transition-colors flex items-center gap-1.5 text-emerald-400 font-medium"

@@ -17,6 +17,7 @@ import {
   MapPin,
   ChevronRight,
 } from 'lucide-react';
+import { INSTAGRAM, WHATSAPP_BASE } from '@/lib/links';
 
 // Custom Crisp Pest & Category SVG Icons for Liquid Glass Dropdown
 const RatIcon: React.FC<{ className?: string }> = ({ className = 'h-4 w-4' }) => (
@@ -95,6 +96,7 @@ const BrandLogoInteractive: React.FC<BrandLogoProps> = ({ isLightSection, onNavi
           width={105}
           height={24}
           priority
+          fetchPriority="high"
           className="h-5 sm:h-5.5 w-auto object-contain select-none max-w-none"
         />
       </div>
@@ -316,7 +318,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
             <div className="flex items-center gap-1.5 xs:gap-2">
               {/* 1. Instagram */}
               <a
-                href="https://www.instagram.com/sanivex.co"
+                href={INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`h-8 w-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 ${
@@ -348,7 +350,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               {/* 3. WhatsApp Oficial */}
               <a
-                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href={`${WHATSAPP_BASE}?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`h-8 w-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer active:scale-95 ${
@@ -525,7 +527,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
             {/* 2. Instagram Button (Degradado Oficial + Giro 3D continuo) */}
             <a
-              href="https://www.instagram.com/sanivex.co"
+              href={INSTAGRAM}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-[0_2px_10px_rgba(220,39,67,0.35)] hover:shadow-[0_4px_16px_rgba(220,39,67,0.65)] border border-white/25 transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer"
@@ -566,7 +568,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
             {/* 4. WhatsApp Button Oficial (Giro 3D continuo + Enlace directo) */}
             <a
-              href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20sanidad%20ambiental."
+              href={`${WHATSAPP_BASE}?text=Hola%20SANIVEX,%20deseo%20solicitar%20informaci%C3%B3n%20sobre%20sus%20servicios%20de%20sanidad%20ambiental.`}
               target="_blank"
               rel="noopener noreferrer"
               className="group relative flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] hover:bg-[#20bd5a] text-white shadow-[0_2px_10px_rgba(37,211,102,0.4)] hover:shadow-[0_4px_18px_rgba(37,211,102,0.65)] border border-white/25 transition-all duration-200 transform hover:scale-110 active:scale-95 cursor-pointer"
@@ -731,7 +733,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
                   </div>
 
                   <a
-                    href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20requiero%20atenci%C3%B3n%20de%20sanidad."
+                    href={`${WHATSAPP_BASE}?text=Hola%20SANIVEX,%20requiero%20atenci%C3%B3n%20de%20sanidad.`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-gradient-to-r from-emerald-500/20 to-cyan-500/20 border border-emerald-500/30 text-[11px] font-semibold text-emerald-300 hover:text-white hover:border-emerald-400/60 transition-all cursor-pointer shadow-[0_2px_10px_rgba(16,185,129,0.15)] active:scale-95 shrink-0"
@@ -894,7 +896,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
             <div className="grid grid-cols-2 gap-2">
               {/* WhatsApp */}
               <a
-                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href={`${WHATSAPP_BASE}?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 hover:bg-emerald-500/25 text-xs font-semibold transition-all active:scale-95 shadow-[0_2px_10px_rgba(37,211,102,0.15)]"
@@ -908,7 +910,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               {/* Instagram */}
               <a
-                href="https://www.instagram.com/sanivex.co"
+                href={INSTAGRAM}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-gradient-to-r from-[#f09433]/20 via-[#dc2743]/20 to-[#bc1888]/20 border border-pink-500/30 text-pink-300 hover:text-white text-xs font-semibold transition-all active:scale-95 shadow-[0_2px_10px_rgba(220,39,67,0.15)]"
@@ -1072,7 +1074,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               <div className="text-center pt-2">
                 <a
-                  href="https://wa.me/573103387722?text=Hola%20Sanivex,%20requiero%20asistencia%20con%20mi%20acta%20técnica%20de%20servicio."
+                  href={`${WHATSAPP_BASE}?text=Hola%20Sanivex,%20requiero%20asistencia%20con%20mi%20acta%20técnica%20de%20servicio.`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-[11px] text-[#5c7090] hover:underline"

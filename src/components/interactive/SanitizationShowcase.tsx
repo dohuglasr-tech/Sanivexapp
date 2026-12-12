@@ -72,7 +72,7 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
   return (
     <div className="w-full flex flex-col gap-4 lg:gap-5">
       {/* Treatment selection buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/90 border border-white/20 backdrop-blur-2xl shadow-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/95 border border-white/15 shadow-2xl">
         {TREATMENTS.map((treatment, idx) => {
           const Icon = treatment.icon;
           const isActive = idx === selectedIdx;
@@ -107,7 +107,7 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
       </div>
 
       {/* Main Interactive Stage Box - Homologado con las demás secciones */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-[#0e1d27]/95 to-[#071219]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#0e1d27]/95 to-[#071219]/98 shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left Details */}
           <div className="flex flex-col items-start text-left">
@@ -178,10 +178,11 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
               src={current.imageSrc}
               alt={current.title}
               fill
+              sizes="(max-width: 768px) 92vw, 402px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#081219] via-transparent to-transparent opacity-80" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#081219]/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#081219]/90 border border-white/15 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
               DESINFECCIÓN AMBIENTAL
             </div>
           </div>

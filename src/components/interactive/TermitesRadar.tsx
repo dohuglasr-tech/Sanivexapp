@@ -97,7 +97,7 @@ export const TermitesRadar: React.FC<TermitesRadarProps> = ({ onOpenQuote: _onOp
       </div>
 
       {/* Main Light Stage Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left info column */}
           <div className="flex flex-col items-start text-left">
@@ -144,7 +144,7 @@ export const TermitesRadar: React.FC<TermitesRadarProps> = ({ onOpenQuote: _onOp
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
               {current.level.split('•')[0]?.trim()}
             </div>
           </div>

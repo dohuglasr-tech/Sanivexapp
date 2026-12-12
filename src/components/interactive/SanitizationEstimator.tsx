@@ -41,7 +41,7 @@ export const SanitizationEstimator: React.FC<SanitizationEstimatorProps> = ({ on
   return (
     <div className="w-full flex flex-col gap-5 max-w-5xl">
       {/* Top Biological Key Metrics Bar */}
-      <div className="grid grid-cols-3 gap-3 p-3 rounded-2xl bg-[#091522]/80 border border-teal-500/20 backdrop-blur-xl">
+      <div className="grid grid-cols-3 gap-3 p-3 rounded-2xl bg-[#091522]/95 border border-teal-500/20">
         <div className="flex flex-col items-center sm:items-start text-center sm:text-left px-2 sm:px-4">
           <span className="text-xl sm:text-2xl font-black text-teal-300 leading-none">Amplio Espectro</span>
           <span className="text-[10px] sm:text-xs text-slate-400 font-light mt-1">Control efectivo de patógenos y virus</span>
@@ -57,7 +57,7 @@ export const SanitizationEstimator: React.FC<SanitizationEstimatorProps> = ({ on
       </div>
 
       {/* Interactive 3-Click Estimator Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-teal-500/30 bg-gradient-to-b from-[#0b1b26]/95 to-[#061019]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] p-5 sm:p-7 text-left">
+      <div className="relative overflow-hidden rounded-3xl border border-teal-500/30 bg-gradient-to-b from-[#0b1b26]/95 to-[#061019]/98 shadow-[0_25px_60px_rgba(0,0,0,0.7)] p-5 sm:p-7 text-left">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-white/10">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/15 border border-teal-400/30 text-[11px] font-semibold text-teal-300 mb-1.5">

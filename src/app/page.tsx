@@ -27,6 +27,7 @@ import { ServicesDivider } from '@/components/interactive/ServicesDivider';
 import { BudgetCalculator } from '@/components/interactive/BudgetCalculator';
 import { AboutSanivex } from '@/components/interactive/AboutSanivex';
 import { Footer } from '@/components/Footer';
+import { INSTAGRAM, WHATSAPP_BASE } from '@/lib/links';
 
 // Azul institucional Sanivex
 const SANIVEX_BLUE = 0x0a3871;
@@ -473,7 +474,7 @@ export default function Home() {
       <FloatingActions />
 
       {/* Mobile Sticky Bottom CTA Bar (Solicitar Visita de Diagnóstico) */}
-      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#060b14]/95 backdrop-blur-xl border-t border-[#5c7090]/30 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-10px_35px_rgba(0,0,0,0.7)] animate-in fade-in duration-300">
+      <div className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-[#060b14]/95 border-t border-[#5c7090]/30 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] shadow-[0_-10px_35px_rgba(0,0,0,0.7)] animate-in fade-in duration-300">
         <button
           onClick={() => handleOpenQuote('Cotización General')}
           className="w-full py-3.5 px-6 rounded-xl hero-primary-btn font-black text-xs sm:text-sm tracking-widest uppercase transition-all shadow-[0_4px_20px_rgba(92,112,144,0.4)] active:scale-[0.98] flex items-center justify-center gap-2 cursor-pointer text-white btn-magnetic"
@@ -491,15 +492,16 @@ export default function Home() {
         defaultDetails={selectedDetails}
       />
 
-      {/* Ambient Global Liquid Light Orbs (Floating smoothly in background) */}
+      {/* Ambient Global Liquid Light Orbs (Static radial gradients for GPU performance) */}
       <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[#5c7090]/15 blur-[150px] animate-float-orb" />
-        <div className="absolute top-[45%] right-[-10%] w-[600px] h-[600px] rounded-full bg-sky-500/10 blur-[170px] animate-float-orb" style={{ animationDelay: '-4s' }} />
-        <div className="absolute top-[75%] left-[10%] w-[550px] h-[550px] rounded-full bg-teal-500/10 blur-[160px] animate-float-orb" style={{ animationDelay: '-8s' }} />
+        <div className="absolute top-[10%] left-[-10%] w-[500px] h-[500px] rounded-full bg-[radial-gradient(circle,rgba(92,112,144,0.16)_0%,transparent_70%)]" />
+        <div className="absolute top-[45%] right-[-10%] w-[600px] h-[600px] rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.12)_0%,transparent_70%)]" />
+        <div className="absolute top-[75%] left-[10%] w-[550px] h-[550px] rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.12)_0%,transparent_70%)]" />
       </div>
 
       {/* Main Fluid Container (Native App Smooth Scroll) */}
-      <div id="main-scroll" className="relative z-10 w-full min-h-screen">
+      <main id="main-content" className="relative z-10 w-full min-h-screen">
+        <div id="main-scroll" className="w-full min-h-screen">
 
         {/* ========================================================================= */}
         {/* SECCIÓN 1: HERO PRINCIPAL (Split Hero 3D en Desktop / Clean Fit en Móvil) */}
@@ -521,9 +523,9 @@ export default function Home() {
                 maskImage: 'radial-gradient(circle at center, black 30%, transparent 78%)',
               }}
             />
-            <div className="absolute -top-28 left-1/2 -translate-x-1/2 h-[24rem] w-[84vw] max-w-[1500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(97,218,251,.16),rgba(10,56,113,.14)_50%,transparent_75%)] blur-3xl" />
-            <div className="absolute -top-32 left-[10%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(97,218,251,.15),transparent_70%)] blur-3xl" />
-            <div className="absolute bottom-0 right-[5%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(10,56,113,.28),transparent_70%)] blur-3xl" />
+            <div className="absolute -top-28 left-1/2 -translate-x-1/2 h-[24rem] w-[84vw] max-w-[1500px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(97,218,251,.16),rgba(10,56,113,.14)_50%,transparent_75%)]" />
+            <div className="absolute -top-32 left-[10%] h-[30rem] w-[30rem] rounded-full bg-[radial-gradient(circle,rgba(97,218,251,.15),transparent_70%)]" />
+            <div className="absolute bottom-0 right-[5%] h-[32rem] w-[32rem] rounded-full bg-[radial-gradient(circle,rgba(10,56,113,.28),transparent_70%)]" />
             <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent via-[#05070b]/80 to-[#121e2c]" />
           </div>
 
@@ -594,7 +596,7 @@ export default function Home() {
 
               {/* WhatsApp Helper link */}
               <a
-                href="https://wa.me/573103387722?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad."
+                href={`${WHATSAPP_BASE}?text=Hola%20SANIVEX,%20deseo%20comunicarme%20para%20un%20servicio%20de%20sanidad.`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-2 sm:mt-2.5 text-[11px] sm:text-[11.5px] text-slate-400 hover:text-[#5c7090] transition-colors inline-flex items-center gap-1.5 cursor-pointer hero-enter-item ${
@@ -618,7 +620,7 @@ export default function Home() {
                 </span>
                 <div className="flex items-center gap-1.5 sm:gap-2">
                   <a
-                    href="https://www.instagram.com/sanivex.co"
+                    href={INSTAGRAM}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-white/5 border border-white/10 hover:border-pink-500/50 hover:bg-gradient-to-tr hover:from-[#f09433] hover:via-[#dc2743] hover:to-[#bc1888] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -630,31 +632,7 @@ export default function Home() {
                     </svg>
                   </a>
                   <a
-                    href="https://www.linkedin.com/company/sanivex/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-white/5 border border-white/10 hover:border-blue-500/50 hover:bg-[#0077b5] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
-                    title="LinkedIn Oficial Sanivex"
-                    aria-label="LinkedIn Oficial Sanivex"
-                  >
-                    <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                    </svg>
-                  </a>
-                  <a
-                    href="https://www.facebook.com/sanivex/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-white/5 border border-white/10 hover:border-blue-600/50 hover:bg-[#1877f2] text-slate-300 hover:text-white flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
-                    title="Facebook Oficial Sanivex"
-                    aria-label="Facebook Oficial Sanivex"
-                  >
-                    <svg className="h-3 w-3 sm:h-3.5 sm:w-3.5 fill-current" viewBox="0 0 24 24">
-                      <path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"/>
-                    </svg>
-                  </a>
-                  <a
-                    href="https://wa.me/573103387722"
+                    href={WHATSAPP_BASE}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="h-6 w-6 sm:h-7 sm:w-7 rounded-lg bg-white/5 border border-white/10 hover:border-emerald-500/50 hover:bg-emerald-500 text-slate-300 hover:text-slate-950 flex items-center justify-center transition-all duration-300 shadow-sm hover:scale-110"
@@ -712,7 +690,7 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#121e2c] via-[#162331] to-[#121e2b] ${getSectionMotion('mip')}`}
         >
           {/* Subtle Ambient Liquid Orbs */}
-          <div className="absolute top-1/3 left-10 h-96 w-96 rounded-full bg-[#5c7090]/15 blur-[130px] pointer-events-none" />
+          <div className="absolute top-1/3 left-10 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(92,112,144,0.18)_0%,transparent_70%)] pointer-events-none" />
 
           {/* User's CoMIP Asset on Left Side with Smooth Organic Alpha Mask (Zero middle cuts) */}
           <div
@@ -859,7 +837,7 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#111d2a] via-[#152332] to-[#121e2c] ${getSectionMotion('insectos')}`}
         >
           {/* Subtle Ambient Emerald/Cyan Glow */}
-          <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-emerald-500/10 blur-[140px] pointer-events-none" />
+          <div className="absolute bottom-1/4 left-1/4 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(16,185,129,0.14)_0%,transparent_70%)] pointer-events-none" />
 
           {/* User's Fondo2.jpg Asset on Left Side (Macro Cockroach/Insect) with Parallax */}
           <div className="absolute left-0 top-0 bottom-0 w-full lg:w-[48%] opacity-40 lg:opacity-75 pointer-events-none z-0 overflow-hidden">
@@ -881,7 +859,7 @@ export default function Home() {
             {/* Header (Aligned to right for visual harmony with insect on left) */}
             <div className="mb-3 lg:mb-4 max-w-2xl w-full text-left lg:text-left">
               <div
-                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-semibold text-emerald-300 mb-2 backdrop-blur-md motion-item ${
+                className={`inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/20 text-[11px] font-semibold text-emerald-300 mb-2 motion-item ${
                   isSectionVisible('insectos') ? 'motion-item-visible' : 'motion-item-hidden'
                 }`}
                 style={{ '--motion-delay': '80ms' } as React.CSSProperties}
@@ -927,7 +905,7 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#121e2c] via-[#142131] to-[#101b28] ${getSectionMotion('aves')}`}
         >
           {/* Subtle Ambient Glow behind the bird */}
-          <div className="absolute top-1/3 right-10 h-[450px] w-[450px] rounded-full bg-[#5c7090]/15 blur-[150px] pointer-events-none" />
+          <div className="absolute top-1/3 right-10 h-[450px] w-[450px] rounded-full bg-[radial-gradient(circle,rgba(92,112,144,0.18)_0%,transparent_70%)] pointer-events-none" />
 
           {/* User's Paloma Asset on Right Side with Parallax */}
           <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[50%] opacity-75 lg:opacity-100 pointer-events-none z-0 overflow-hidden">
@@ -936,6 +914,7 @@ export default function Home() {
                 src="/images/Propias/PalomaSanivex_dark.jpg"
                 alt="Manejo y Exclusión de Aves Urbanas Sanivex"
                 fill
+                sizes="(max-width: 768px) 92vw, 402px"
                 quality={95}
                 className="object-cover object-right"
               />
@@ -1068,9 +1047,9 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#101b27] via-[#0d1622] to-[#0c1522] ${getSectionMotion('sanitizacion')}`}
         >
           {/* Subtle Ambient Teal/Cyan and Coral Glows behind the pathogen */}
-          <div className="absolute top-1/3 right-8 lg:right-20 h-[520px] w-[520px] rounded-full bg-teal-500/15 blur-[160px] pointer-events-none" />
-          <div className="absolute top-1/4 right-24 h-72 w-72 rounded-full bg-rose-500/12 blur-[130px] pointer-events-none" />
-          <div className="absolute top-1/3 left-1/3 h-96 w-96 rounded-full bg-teal-500/10 blur-[150px] pointer-events-none" />
+          <div className="absolute top-1/3 right-8 lg:right-20 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.16)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute top-1/4 right-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(244,63,94,0.14)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute top-1/3 left-1/3 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(20,184,166,0.12)_0%,transparent_70%)] pointer-events-none" />
 
           {/* User's COVID-19 Virion Asset on Right Side with Parallax */}
           <div className="absolute right-0 top-0 bottom-0 w-full lg:w-[50%] opacity-65 lg:opacity-90 pointer-events-none z-0 overflow-hidden flex items-center justify-end">
@@ -1144,8 +1123,8 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 py-16 sm:py-20 lg:py-24 overflow-hidden bg-gradient-to-b from-[#0a1524] via-[#09111c] to-[#0c1522] ${getSectionMotion('calculadora')}`}
         >
           {/* Subtle Ambient Glows */}
-          <div className="absolute top-1/4 right-1/4 h-96 w-96 rounded-full bg-cyan-500/10 blur-[160px] pointer-events-none" />
-          <div className="absolute bottom-1/4 left-1/4 h-96 w-96 rounded-full bg-blue-600/10 blur-[160px] pointer-events-none" />
+          <div className="absolute top-1/4 right-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.12)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute bottom-1/4 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.12)_0%,transparent_70%)] pointer-events-none" />
 
           <div
             className={`max-w-7xl mx-auto w-full relative z-10 flex flex-col my-auto items-center motion-item ${
@@ -1173,8 +1152,8 @@ export default function Home() {
           <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-[#09111c] via-[#09111c]/50 to-transparent pointer-events-none z-10" />
 
           {/* Subtle Ambient Glows */}
-          <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-white/10 blur-[160px] pointer-events-none" />
-          <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-sky-200/15 blur-[160px] pointer-events-none" />
+          <div className="absolute top-1/4 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.12)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute bottom-1/4 right-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(186,230,253,0.18)_0%,transparent_70%)] pointer-events-none" />
 
           <div
             className={`max-w-7xl mx-auto w-full h-full relative z-10 flex flex-col justify-center my-auto motion-item ${
@@ -1194,8 +1173,8 @@ export default function Home() {
           className={`relative min-h-[90vh] lg:min-h-screen flex flex-col justify-center px-4 sm:px-8 lg:px-16 pt-16 sm:pt-20 lg:pt-24 pb-[calc(7.5rem+env(safe-area-inset-bottom,0px))] sm:pb-20 lg:pb-16 overflow-hidden bg-gradient-to-b from-[#09111c] via-[#060b13] to-[#03060a] ${getSectionMotion('contacto')}`}
         >
           {/* Subtle Ambient Glows */}
-          <div className="absolute top-1/4 right-1/4 h-96 w-96 rounded-full bg-cyan-500/10 blur-[170px] pointer-events-none" />
-          <div className="absolute bottom-1/4 left-1/4 h-96 w-96 rounded-full bg-blue-700/10 blur-[170px] pointer-events-none" />
+          <div className="absolute top-1/4 right-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.12)_0%,transparent_70%)] pointer-events-none" />
+          <div className="absolute bottom-1/4 left-1/4 h-96 w-96 rounded-full bg-[radial-gradient(circle,rgba(29,78,216,0.12)_0%,transparent_70%)] pointer-events-none" />
 
           <div
             className={`max-w-7xl mx-auto w-full h-full relative z-10 flex flex-col justify-center my-auto motion-item ${
@@ -1206,7 +1185,8 @@ export default function Home() {
             <Footer onOpenQuote={handleOpenQuote} />
           </div>
         </section>
-      </div>
+        </div>
+      </main>
     </div>
   );
 }

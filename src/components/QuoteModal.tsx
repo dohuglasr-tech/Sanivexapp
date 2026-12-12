@@ -1,11 +1,14 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { X, Send, CheckCircle2, Sparkles, MessageCircle } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { toast } from 'sonner';
 import { supabase } from '@/lib/supabaseClient';
+import { WHATSAPP_BASE } from '@/lib/links';
+import { getAttributionParams } from '@/components/AttributionTracker';
 
 interface QuoteModalProps {
   isOpen: boolean;
@@ -20,6 +23,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   defaultService = 'Manejo Integrado de Plagas (MIP)',
   defaultDetails = '',
 }) => {
+  const router = useRouter();
   const [formData, setFormData] = useState({
     name: '',
     company: '',
@@ -51,6 +55,15 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     e.preventDefault();
     setLoading(true);
 
+    const attribution = getAttributionParams();
+    const attributionEntries = Object.entries(attribution);
+    const attributionSummary =
+      attributionEntries.length > 0
+        ? `\n\n[Atribución]\n${attributionEntries.map(([k, v]) => `${k}: ${v}`).join('\n')}`
+        : '';
+    const detailsWithAttribution = `${formData.details || ''}${attributionSummary}`.trim();
+    let shouldRedirect = false;
+
     try {
       // Attempt to save to Supabase "leads" or "cotizaciones" table
       await supabase.from('cotizaciones').insert([
@@ -60,7 +73,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           telefono: formData.phone,
           ciudad: formData.city,
           servicio: formData.service,
-          detalles: formData.details,
+          detalles: detailsWithAttribution,
           created_at: new Date().toISOString(),
         },
       ]);
@@ -69,6 +82,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
     } finally {
       setLoading(false);
       setSubmitted(true);
+      shouldRedirect = true;
       try {
         confetti({
           particleCount: 80,
@@ -83,13 +97,42 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
         description: 'Un asesor técnico de Sanivex se comunicará con usted pronto.',
       });
     }
+
+    if (shouldRedirect) {
+      const leadId =
+        typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
+      let redirected = false;
+      const goToGracias = () => {
+        if (redirected) return;
+        redirected = true;
+        clearTimeout(fallbackTimer);
+        onClose();
+        router.push('/gracias');
+      };
+
+      const fallbackTimer = setTimeout(goToGracias, 400);
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'generate_lead',
+        lead_id: leadId,
+        service_type: formData.service,
+        ...attribution,
+        eventCallback: goToGracias,
+        eventTimeout: 400,
+      });
+    }
   };
 
   const getWhatsAppUrl = () => {
+    const attribution = getAttributionParams();
+    const utmRef = attribution.utm_campaign ? `\nCampaña: ${attribution.utm_campaign}` : '';
     const text = encodeURIComponent(
-      `Hola SANIVEX, solicito cotización para el servicio de *${formData.service}*.\n\nNombre: ${formData.name}\nEmpresa: ${formData.company || 'Particular'}\nCiudad: ${formData.city}\nTeléfono: ${formData.phone}\nDetalles: ${formData.details || 'Por favor contactarme para inspección técnica.'}`
+      `Hola SANIVEX, solicito cotización para el servicio de *${formData.service}*.\n\nNombre: ${formData.name}\nEmpresa: ${formData.company || 'Particular'}\nCiudad: ${formData.city}\nTeléfono: ${formData.phone}\nDetalles: ${formData.details || 'Por favor contactarme para inspección técnica.'}${utmRef}`
     );
-    return `https://wa.me/573103387722?text=${text}`;
+    return `${WHATSAPP_BASE}?text=${text}`;
   };
 
   return (

@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   Calculator,
 } from 'lucide-react';
+import { WHATSAPP_BASE } from '@/lib/links';
 
 export interface CalculatedQuoteData {
   serviceName: string;
@@ -120,12 +121,12 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = () => {
   const whatsappMessage = isResidential
     ? `Hola SANIVEX, deseo solicitar servicio para ${sector.label}.\n- Servicio: ${need.label}\n- Modalidad: ${urgency.label}\nQuedo atento para confirmar el precio según las condiciones del lugar.`
     : `Hola SANIVEX, deseo agendar un diagnóstico sin costo para empresa.\n- Sector: ${sector.label}\n- Servicio: ${need.label}\n- Modalidad: ${urgency.label}`;
-  const whatsappUrl = `https://wa.me/573103387722?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappUrl = `${WHATSAPP_BASE}?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
     <div className="w-full flex flex-col gap-6 max-w-5xl mx-auto">
       {/* Top Value Assurance Metrics Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#0a1524]/85 border border-cyan-500/25 backdrop-blur-xl shadow-xl">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 p-3.5 sm:p-4 rounded-2xl bg-[#0a1524]/95 border border-cyan-500/25 shadow-xl">
         <div className="flex items-center gap-3 px-3 py-1.5 sm:border-r border-white/10">
           <div className="h-9 w-9 rounded-xl bg-cyan-500/15 border border-cyan-400/30 flex items-center justify-center text-cyan-300 shrink-0">
             <Calculator className="h-4 w-4" />
@@ -158,10 +159,10 @@ export const BudgetCalculator: React.FC<BudgetCalculatorProps> = () => {
       </div>
 
       {/* Main 3-Click Calculator Container */}
-      <div className="relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-[#0e1b2b]/95 via-[#0a1522]/98 to-[#060c14]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.7)] p-5 sm:p-8 text-left">
+      <div className="relative overflow-hidden rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-[#0e1b2b]/95 via-[#0a1522]/98 to-[#060c14]/98 shadow-[0_25px_60px_rgba(0,0,0,0.7)] p-5 sm:p-8 text-left">
         {/* Glow ambient highlight */}
-        <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-cyan-400/15 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-blue-600/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-20 -right-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(34,211,238,0.16)_0%,transparent_70%)]" />
+        <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full bg-[radial-gradient(circle,rgba(37,99,235,0.16)_0%,transparent_70%)]" />
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10 relative z-10">
           <div>

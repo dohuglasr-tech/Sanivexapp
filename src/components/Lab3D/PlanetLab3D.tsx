@@ -1089,7 +1089,7 @@ export default function PlanetLab3D() {
       {/* LEFT SIDE HUD: TELEMETRY & INTERCEPTION COUNTER */}
       <aside className="absolute left-4 top-20 md:top-24 z-10 w-72 max-w-[calc(100vw-2rem)] pointer-events-auto space-y-3">
         {/* Main Stats Card */}
-        <div className="p-4 rounded-2xl liquid-glass border border-white/10 shadow-2xl backdrop-blur-xl">
+        <div className="p-4 rounded-2xl liquid-glass border border-white/15 shadow-2xl">
           <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
               <Activity className="w-4 h-4 text-emerald-400" />
@@ -1288,7 +1288,7 @@ export default function PlanetLab3D() {
 
       {/* BOTTOM FLOATING CONTROLS GUIDE */}
       <footer className="absolute bottom-4 left-4 right-4 z-10 flex flex-col md:flex-row items-center justify-between gap-2 pointer-events-none text-[11px] text-slate-400">
-        <div className="pointer-events-auto px-4 py-2 rounded-full liquid-glass border border-white/10 flex items-center gap-3 backdrop-blur-md">
+        <div className="pointer-events-auto px-4 py-2 rounded-full liquid-glass border border-white/15 flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
             <Maximize2 className="w-3.5 h-3.5" />
             <span>Interacción 3D:</span>

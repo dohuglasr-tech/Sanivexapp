@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import { Poppins, Montserrat } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
+import { AttributionTracker } from "@/components/AttributionTracker";
+import { AnalyticsClicks } from "@/components/AnalyticsClicks";
+import { INSTAGRAM, WHATSAPP_BASE } from "@/lib/links";
 import "./globals.css";
 
 const GTM_ID = "GTM-KVLS6XLT";
@@ -168,10 +171,8 @@ const jsonLd = {
         }
       ],
       "sameAs": [
-        "https://www.instagram.com/sanivex.co",
-        "https://www.linkedin.com/company/sanivex/",
-        "https://www.facebook.com/sanivex/",
-        "https://wa.me/573103387722"
+        INSTAGRAM,
+        WHATSAPP_BASE
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -262,6 +263,8 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <AttributionTracker />
+        <AnalyticsClicks />
         {children}
         <Toaster richColors position="top-right" theme="dark" />
         <Script

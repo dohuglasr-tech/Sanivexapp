@@ -78,10 +78,8 @@ img, svg, video, canvas, audio, iframe {
 
 /* Glassmorphism & Liquid Glass primitives */
 .liquid-glass {
-  background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.55) 100%);
-  backdrop-filter: blur(28px) saturate(180%);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: radial-gradient(120% 120% at 50% 0%, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-top-color: rgba(255, 255, 255, 0.28);
   box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.2), inset 0 -1px 1px 0 rgba(0, 0, 0, 0.3), 0 20px 45px -12px rgba(0, 0, 0, 0.5);
 }
@@ -140,13 +138,11 @@ img, svg, video, canvas, audio, iframe {
 .liquid-glass-dock-vertical {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(14, 25, 42, 0.72) 15%,
-    rgba(7, 13, 23, 0.86) 100%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(14, 25, 42, 0.92) 15%,
+    rgba(7, 13, 23, 0.96) 100%
   );
-  -webkit-backdrop-filter: blur(28px) saturate(220%);
-  backdrop-filter: blur(28px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-top-color: rgba(255, 255, 255, 0.52);
   border-left-color: rgba(255, 255, 255, 0.32);
   border-right-color: rgba(255, 255, 255, 0.14);
@@ -160,9 +156,7 @@ img, svg, video, canvas, audio, iframe {
 }
 
 .liquid-glass-dock-vertical-light {
-  background: rgba(255, 255, 255, 0.78);
-  -webkit-backdrop-filter: blur(24px) saturate(190%);
-  backdrop-filter: blur(24px) saturate(190%);
+  background: rgba(255, 255, 255, 0.94);
   border: 1px solid rgba(92, 112, 144, 0.24);
   border-top-color: rgba(255, 255, 255, 0.95);
   border-left-color: rgba(255, 255, 255, 0.8);
@@ -183,9 +177,7 @@ img, svg, video, canvas, audio, iframe {
     rgba(10, 18, 30, 0.99) 40%,
     rgba(5, 10, 18, 1) 100%
   );
-  -webkit-backdrop-filter: blur(48px) saturate(220%);
-  backdrop-filter: blur(48px) saturate(220%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-top-color: rgba(255, 255, 255, 0.55);
   border-left-color: rgba(255, 255, 255, 0.25);
   border-right-color: rgba(255, 255, 255, 0.14);
@@ -199,8 +191,6 @@ img, svg, video, canvas, audio, iframe {
 
 .liquid-glass-dropdown-light {
   background: #ffffff;
-  -webkit-backdrop-filter: blur(40px) saturate(200%);
-  backdrop-filter: blur(40px) saturate(200%);
   border: 1px solid rgba(92, 112, 144, 0.35);
   border-top-color: rgba(255, 255, 255, 1);
   border-left-color: rgba(255, 255, 255, 0.95);
@@ -213,11 +203,10 @@ img, svg, video, canvas, audio, iframe {
 
 /* Service Item Card within Submenu */
 .liquid-glass-subcard {
-  background: rgba(14, 25, 42, 0.92);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  background: linear-gradient(180deg, rgba(20, 34, 56, 0.94) 0%, rgba(12, 22, 38, 0.96) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-top-color: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -234,8 +223,6 @@ img, svg, video, canvas, audio, iframe {
 
 .liquid-glass-subcard-light {
   background: #f8fafc;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
   border: 1px solid rgba(148, 163, 184, 0.3);
   border-top-color: rgba(255, 255, 255, 1);
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
@@ -265,19 +252,16 @@ img, svg, video, canvas, audio, iframe {
 }
 
 .liquid-pill {
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-top-color: rgba(255, 255, 255, 0.35);
   box-shadow: inset 0 1px 1px 0 rgba(255, 255, 255, 0.25), 0 10px 25px -5px rgba(0, 0, 0, 0.3);
 }
 
 .glass-panel {
-  background: rgba(15, 23, 42, 0.65);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(180deg, rgba(22, 34, 54, 0.88) 0%, rgba(12, 20, 34, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.45);
 }
 
 .glass-panel-hover {
@@ -291,10 +275,9 @@ img, svg, video, canvas, audio, iframe {
 }
 
 .glass-button {
-  background: rgba(30, 41, 59, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: linear-gradient(180deg, rgba(36, 49, 70, 0.88) 0%, rgba(22, 32, 48, 0.94) 100%);
   border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -6px rgba(0, 0, 0, 0.4);
   transition: all 0.3s ease;
 }
 
@@ -346,23 +329,15 @@ img, svg, video, canvas, audio, iframe {
   animation: pulseSlow 4s infinite ease-in-out;
 }
 
-.animate-float-orb {
-  animation: floatOrb 12s infinite ease-in-out;
-}
-
 /* Exact hero design replication styles matching Image 1 real proportions */
 .hero-top-pill {
-  background: rgba(15, 23, 42, 0.55);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, rgba(23, 36, 58, 0.88) 0%, rgba(12, 20, 35, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 0 0 16px rgba(92, 112, 144, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.15);
 }
 
 .hero-alert-pill {
-  background: rgba(35, 10, 16, 0.72);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: linear-gradient(180deg, rgba(45, 14, 22, 0.9) 0%, rgba(28, 8, 13, 0.95) 100%);
   border: 1px solid rgba(239, 68, 68, 0.3);
   box-shadow: 0 0 18px rgba(220, 38, 38, 0.2);
 }
@@ -381,10 +356,9 @@ img, svg, video, canvas, audio, iframe {
 }
 
 .hero-secondary-btn {
-  background: rgba(18, 30, 44, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: linear-gradient(180deg, rgba(24, 39, 58, 0.9) 0%, rgba(15, 25, 38, 0.95) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 8px 20px -6px rgba(0, 0, 0, 0.45);
   color: #f1f5f9;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -584,8 +558,7 @@ img, svg, video, canvas, audio, iframe {
   content: "";
   position: absolute;
   inset: -10%;
-  background: radial-gradient(circle, rgba(97, 218, 251, 0.12), transparent 60%);
-  filter: blur(50px);
+  background: radial-gradient(circle, rgba(97, 218, 251, 0.14) 0%, rgba(97, 218, 251, 0.05) 40%, transparent 70%);
   z-index: 2;
   pointer-events: none;
 }
@@ -678,29 +651,6 @@ img, svg, video, canvas, audio, iframe {
 }
 
 /* ========================================================================= */
-/* Global Ambient Liquid Light Orbs (Floating Smoothly)                      */
-/* ========================================================================= */
-@keyframes floatOrb {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(45px, -60px) scale(1.12);
-  }
-  66% {
-    transform: translate(-35px, 40px) scale(0.92);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
-
-.animate-float-orb {
-  animation: floatOrb 22s ease-in-out infinite;
-  will-change: transform;
-}
-
-/* ========================================================================= */
 /* Scroll-Driven Entrance & Exit Motion System                               */
 /* ========================================================================= */
 /* Sections remain fixed in document flow to prevent white background gaps/seams */
@@ -725,22 +675,19 @@ img, svg, video, canvas, audio, iframe {
 .motion-item {
   transition: 
     opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--motion-delay, 0ms);
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .motion-item-hidden {
   opacity: 0;
   transform: translateY(26px);
-  filter: blur(4px);
 }
 
 .motion-item-visible {
   opacity: 1;
   transform: translateY(0px);
-  filter: blur(0px);
 }
 
 /* ========================================================================= */
@@ -749,43 +696,37 @@ img, svg, video, canvas, audio, iframe {
 .hero-enter-item {
   transition: 
     opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--hero-delay, 0ms);
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .hero-enter-hidden {
   opacity: 0;
   transform: translateY(32px);
-  filter: blur(8px);
 }
 
 .hero-enter-visible {
   opacity: 1;
   transform: translateY(0px);
-  filter: blur(0px);
 }
 
 .hero-emblem-enter {
   transition: 
     opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: 240ms;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .hero-emblem-hidden {
   opacity: 0;
   transform: scale(0.9) translateY(24px);
-  filter: blur(12px);
 }
 
 .hero-emblem-visible {
   opacity: 1;
   transform: scale(1) translateY(0px);
-  filter: blur(0px);
 }
 
 /* Parallax suave para las imágenes macro laterales de plagas */
