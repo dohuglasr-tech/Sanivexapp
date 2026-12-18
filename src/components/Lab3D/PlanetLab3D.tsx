@@ -1093,7 +1093,7 @@ export default function PlanetLab3D() {
           <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
             <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-300">
               <Activity className="w-4 h-4 text-emerald-400" />
-              <span>Bio-Radar En Tiempo Real</span>
+              <span>Bio-Radar de Monitoreo</span>
             </div>
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
               Activo

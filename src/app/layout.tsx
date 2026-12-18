@@ -230,7 +230,7 @@ const jsonLd = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Sanitización y Desinfección de Alto Nivel",
+              "name": "Sanitización y desinfección de superficies",
               "description":
                 "Nebulización en frío y desinfección ambiental contra virus, bacterias y hongos."
             }

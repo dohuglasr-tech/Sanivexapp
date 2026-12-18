@@ -1080,7 +1080,7 @@ export default function Home() {
             <div className="relative h-full w-full parallax-bg-media">
               <Image
                 src="/images/Propias/covid_virion_trans.webp"
-                alt="Control de Patógenos y Sanitización de Alto Nivel Sanivex"
+                alt="Control de patógenos y sanitización de superficies Sanivex"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 quality={95}

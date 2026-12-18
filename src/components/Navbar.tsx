@@ -1032,7 +1032,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
               </div>
               <div>
                 <h3 className="text-base font-bold text-white">Portal de Clientes Sanivex</h3>
-                <p className="text-xs text-slate-400">Consulta de actas y certificados de sanidad</p>
+                <p className="text-xs text-slate-400">Consulta de actas e informes sanitarios</p>
               </div>
             </div>
 
@@ -1065,11 +1065,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenQuote: _onOpenQuote }) => 
 
               <button
                 onClick={() => {
-                  alert('Consultando base de datos de certificados Sanivex...');
+                  alert('Consultando base de datos de informes Sanivex...');
                 }}
                 className="w-full py-3 rounded-xl hero-primary-btn font-bold text-xs mt-2"
               >
-                Consultar Certificado de Sanidad
+                Consultar Actas e Informes Sanitarios
               </button>
 
               <div className="text-center pt-2">
