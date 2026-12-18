@@ -27,14 +27,14 @@ const SPECIMENS = [
   },
   {
     id: 'chinches',
-    name: 'Chinches de Cama',
+    name: 'Chinches de cama',
     scientific: 'Cimex lectularius',
-    badge: 'Alta complejidad hotelera',
+    badge: 'Común en hoteles y residencias',
     badgeVariant: 'purple',
-    subtitle: 'Choque Térmico + Micro-encapsulado',
+    subtitle: 'Vapor + tratamiento residual',
     description:
-      'Protocolo profundo que combina choque térmico con vapor seco sobrecalentado a 180°C para neutralizar ninfas y adultos, complementado con producto micro-encapsulado en zócalos y molduras.',
-    techMethod: 'Vapor seco > 180°C + Aspersión residual',
+      'Inspeccionamos colchones, camas, muebles y zócalos. Aplicamos vapor seco en colchones y muebles, tratamos grietas y molduras con producto residual focalizado y le damos recomendaciones para el manejo de ropa de cama. El control requiere visitas de seguimiento.',
+    techMethod: 'Vapor seco + tratamiento residual focalizado',
     reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Impacto directo en ciclo biológico',
     imageSrc: '/images/cards/card_chinches.jpg',
@@ -43,14 +43,14 @@ const SPECIMENS = [
   },
   {
     id: 'voladores',
-    name: 'Moscas y Voladores',
+    name: 'Moscas y voladores',
     scientific: 'Musca domestica & Dípteros',
-    badge: 'Normatividad BPM & Inocuidad',
+    badge: 'Enfoque BPM',
     badgeVariant: 'emerald',
-    subtitle: 'Lámparas Atrapainsectos UV Inastillables',
+    subtitle: 'Lámparas atrapainsectos UV',
     description:
-      'Dispositivos con tubos UV con protección inastillable (shatterproof) y láminas adhesivas con feromonas de atracción. Monitoreo constante sin dispersión ni contaminación en áreas de procesamiento.',
-    techMethod: 'Atracción UV + Adhesivo de alta retención',
+      'Lámparas UV con láminas adhesivas de captura. Permiten monitorear y reducir moscas y otros voladores sin aplicar productos en las áreas de proceso.\nPara insectos de granos almacenados usamos trampas con feromonas específicas.',
+    techMethod: 'Atracción UV + lámina adhesiva',
     reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Monitoreo y conteo periódico',
     imageSrc: '/images/cards/card_voladores.jpg',
@@ -80,7 +80,7 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
   return (
     <div className="w-full flex flex-col gap-4 lg:gap-5">
       {/* Specimen chips bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0b1624]/90 border border-white/20 backdrop-blur-2xl shadow-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0b1624]/95 border border-white/15 shadow-2xl">
         {SPECIMENS.map((specimen, idx) => {
           const isActive = idx === selectedIdx;
           return (
@@ -114,7 +114,7 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
       </div>
 
       {/* Main Specimen Display Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-[#0d1d1a]/95 to-[#071313]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#0d1d1a]/95 to-[#071313]/98 shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left Details */}
           <div className="flex flex-col items-start text-left">
@@ -130,7 +130,7 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
               Clasificación: {current.scientific}
             </span>
 
-            <p className="mt-3 text-xs sm:text-sm text-slate-200/90 leading-relaxed font-light max-w-xl">
+            <p className="mt-3 text-xs sm:text-sm text-slate-200/90 leading-relaxed font-light max-w-xl whitespace-pre-line">
               {current.description}
             </p>
 
@@ -153,10 +153,11 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
               src={current.imageSrc}
               alt={current.name}
               fill
+              sizes="(max-width: 768px) 92vw, 402px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#091414] via-transparent to-transparent opacity-80" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#091414]/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#091414]/90 border border-white/15 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
               Control Biorracional
             </div>
           </div>
@@ -164,7 +165,7 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
       </div>
 
       {current.id === 'cucarachas' && (
-        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-r from-[#0d1d1a]/95 via-[#0a1816]/95 to-[#071313]/98 backdrop-blur-2xl shadow-[0_15px_40px_rgba(0,0,0,0.45)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
+        <div className="relative overflow-hidden rounded-2xl border border-emerald-400/25 bg-gradient-to-r from-[#0d1d1a]/95 via-[#0a1816]/95 to-[#071313]/98 shadow-[0_15px_40px_rgba(0,0,0,0.45)] p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-left">
           <div className="flex flex-col items-start max-w-2xl">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-[10px] font-bold tracking-wider uppercase text-emerald-300">
               HOGARES Y CONJUNTOS

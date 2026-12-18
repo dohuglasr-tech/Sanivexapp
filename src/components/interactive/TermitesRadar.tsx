@@ -26,15 +26,15 @@ const LEVELS = [
   },
   {
     id: '02',
-    level: 'Nivel 02 • Barrera',
-    title: 'Inyección y Sales de Boro',
-    subtitle: 'Tratamiento Preventivo de Vigas y Cimientos',
-    badge: 'Tratamiento Estructural Preventivo',
+    level: 'Nivel 02 • Tratamiento',
+    title: 'Perforación e inyección',
+    subtitle: 'Control de la termita y protección de la madera',
+    badge: 'Tratamiento de la madera',
     description:
-      'Impregnación a presión de sales de boro micro-ionizadas en elementos estructurales de madera y creación de barrera química en juntas de dilatación y cimentación para cortar los túneles de avance.',
-    method: 'Inyección a presión + Sellado con polímeros',
+      'Perforamos los elementos de madera afectados o en riesgo e inyectamos productos que controlan la termita e inmunizan la madera, haciéndola poco apetecible por un tiempo prolongado. Lo complementamos con barrera química en juntas de dilatación y cimentación para cortar el paso de las colonias.',
+    method: 'Perforación e inyección + barrera química en juntas',
     accuracy: 'Protección profunda de albura y duramen',
-    deliverable: 'Barrera química perimetral certificada',
+    deliverable: 'Informe del tratamiento aplicado',
     imageSrc: '/images/cards/card_termitas_blindaje.jpg',
     actionLabel: 'Tratar Estructuras de Madera',
     serviceKey: 'Termitas - Elementos Estructurales',
@@ -42,14 +42,14 @@ const LEVELS = [
   {
     id: '03',
     level: 'Nivel 03 • Control',
-    title: 'Sistemas de Cebado IGR Sub-suelo',
+    title: 'Estaciones de cebo IGR',
     subtitle: 'Manejo Progresivo con Cebos IGR',
     badge: 'Supresión Progresiva de la Colonia',
     description:
       'Despliegue de estaciones de monitoreo subterráneo con reguladores de crecimiento de insectos (IGR). Las termitas obreras transportan el principio activo al nido, impidiendo la muda y reduciendo gradualmente la población de la colonia.',
     method: 'Inhibidores de síntesis de quitina (IGR)',
     accuracy: 'Interrupción del ciclo biológico',
-    deliverable: 'Certificado de tratamiento técnico y monitoreo',
+    deliverable: 'Informe de monitoreo de las estaciones',
     imageSrc: '/images/termite_macro.jpg',
     actionLabel: 'Controlar Colonias Subterráneas',
     serviceKey: 'Termitas - Control Progresivo',
@@ -97,7 +97,7 @@ export const TermitesRadar: React.FC<TermitesRadarProps> = ({ onOpenQuote: _onOp
       </div>
 
       {/* Main Light Stage Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left info column */}
           <div className="flex flex-col items-start text-left">
@@ -144,7 +144,7 @@ export const TermitesRadar: React.FC<TermitesRadarProps> = ({ onOpenQuote: _onOp
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
               {current.level.split('•')[0]?.trim()}
             </div>
           </div>

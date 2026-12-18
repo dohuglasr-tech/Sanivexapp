@@ -20,7 +20,7 @@ const TREATMENTS = [
     threat:
       'Dispersión y acumulación de bacterias, hongos patógenos y virus aerosolizados en ductos de aire acondicionado, salas de reuniones y zonas comunes cerradas.',
     solution:
-      'Generación de niebla fría con micro-gotas calibradas de 10 a 30 micras. Cobertura tridimensional sin condensación que protege equipos electrónicos y documentación.',
+      'Generación de niebla fría con micro-gotas de 10 a 30 micras y baja condensación, apta para áreas con equipos y documentos según el producto utilizado.',
     techMethod: 'Nebulizador ULV en Frío',
     reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/sanitization_clean.jpg',
@@ -33,17 +33,17 @@ const TREATMENTS = [
     tabLabel: 'Áreas clínicas',
     level: 'Según protocolo del cliente',
     levelColor: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
-    title: 'Desinfección de Alto Nivel',
-    subtitle: 'Protocolos Asépticos en Salas Blancas y Plantas',
+    title: 'Desinfección de superficies',
+    subtitle: 'Áreas críticas de plantas y laboratorios',
     threat:
-      'Riesgo crítico de contaminación cruzada microbiana en laboratorios farmacéuticos, centrales de mezclas y líneas de empaque de alimentos perecederos.',
+      'Riesgo de contaminación cruzada en laboratorios, áreas de empaque y zonas de alimentos perecederos.',
     solution:
-      'Aplicación focalizada de amonios cuaternarios de 5ta generación y peróxido acelerado. Acción residual antimicrobiana con certificación para auditorías HACCP/BPM.',
+      'Aspersión focalizada y frotado con desinfectantes con registro vigente (por ejemplo amonios cuaternarios o peróxido de hidrógeno), según el protocolo de su planta. Entregamos el registro del servicio como soporte para sus auditorías.',
     techMethod: 'Aspersión Focalizada & Frotado',
     reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/hero_technician.jpg',
-    serviceKey: 'Sanitización - Desinfección de Alto Nivel',
-    badges: ['5ta Generación', 'Registro Vigente', 'No Corrosivo'],
+    serviceKey: 'Sanitización - Desinfección de superficies',
+    badges: ['Según protocolo del cliente', 'Ficha técnica disponible'],
   },
   {
     id: 'termonebulizacion',
@@ -51,17 +51,17 @@ const TREATMENTS = [
     tabLabel: 'Termonebulización',
     level: 'Bodegas altas y áreas específicas',
     levelColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
-    title: 'Termonebulización de Grandes Espacios',
-    subtitle: 'Penetración Profunda en Alturas y Bodegas',
+    title: 'Termonebulización',
+    subtitle: 'Para bodegas altas y tratamientos puntuales',
     threat:
-      'Inaccesibilidad manual para desinfectar techumbres, estructuras superiores, silos y áreas de almacenamiento con más de 8 metros de altura libre.',
+      'Techumbres, estructuras superiores y zonas de almacenamiento de difícil acceso manual.',
     solution:
       'Contamos con equipos de gran caudal para bodegas de gran altura y equipos portátiles para áreas pequeñas o tratamientos puntuales. El producto y la dosis se eligen según el objetivo del tratamiento.',
-    techMethod: 'Termonebulizador Industrial',
-    reentryTime: '< 3 Horas',
+    techMethod: 'Termonebulizador de gran caudal o portátil',
+    reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/cards/card_blindaje_roedores.jpg',
     serviceKey: 'Sanitización - Termonebulización Masiva',
-    badges: ['Alta Penetración', 'Grandes Alturas', 'Acta Digital Certificada'],
+    badges: ['Bodegas altas', 'Áreas específicas', 'Registro digital del servicio'],
   },
 ];
 
@@ -72,7 +72,7 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
   return (
     <div className="w-full flex flex-col gap-4 lg:gap-5">
       {/* Treatment selection buttons */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/90 border border-white/20 backdrop-blur-2xl shadow-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/95 border border-white/15 shadow-2xl">
         {TREATMENTS.map((treatment, idx) => {
           const Icon = treatment.icon;
           const isActive = idx === selectedIdx;
@@ -107,7 +107,7 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
       </div>
 
       {/* Main Interactive Stage Box - Homologado con las demás secciones */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-[#0e1d27]/95 to-[#071219]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#0e1d27]/95 to-[#071219]/98 shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left Details */}
           <div className="flex flex-col items-start text-left">
@@ -178,10 +178,11 @@ export const SanitizationShowcase: React.FC<SanitizationShowcaseProps> = () => {
               src={current.imageSrc}
               alt={current.title}
               fill
+              sizes="(max-width: 768px) 92vw, 402px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#081219] via-transparent to-transparent opacity-80" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#081219]/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#081219]/90 border border-white/15 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
               DESINFECCIÓN AMBIENTAL
             </div>
           </div>

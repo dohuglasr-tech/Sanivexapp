@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { Suspense } from "react";
 import { Poppins, Montserrat } from "next/font/google";
 import Script from "next/script";
 import { Toaster } from "sonner";
+import { AttributionTracker } from "@/components/AttributionTracker";
+import { AnalyticsClicks } from "@/components/AnalyticsClicks";
+import { INSTAGRAM, FACEBOOK, LINKEDIN, WHATSAPP_BASE } from "@/lib/links";
 import "./globals.css";
 
 const GTM_ID = "GTM-KVLS6XLT";
@@ -168,10 +172,10 @@ const jsonLd = {
         }
       ],
       "sameAs": [
-        "https://www.instagram.com/sanivex.co",
-        "https://www.linkedin.com/company/sanivex/",
-        "https://www.facebook.com/sanivex/",
-        "https://wa.me/573103387722"
+        INSTAGRAM,
+        FACEBOOK,
+        LINKEDIN,
+        WHATSAPP_BASE
       ],
       "hasOfferCatalog": {
         "@type": "OfferCatalog",
@@ -226,7 +230,7 @@ const jsonLd = {
             "@type": "Offer",
             "itemOffered": {
               "@type": "Service",
-              "name": "Sanitización y Desinfección de Alto Nivel",
+              "name": "Sanitización y desinfección de superficies",
               "description":
                 "Nebulización en frío y desinfección ambiental contra virus, bacterias y hongos."
             }
@@ -262,6 +266,10 @@ export default function RootLayout({
             style={{ display: "none", visibility: "hidden" }}
           />
         </noscript>
+        <Suspense fallback={null}>
+          <AttributionTracker />
+        </Suspense>
+        <AnalyticsClicks />
         {children}
         <Toaster richColors position="top-right" theme="dark" />
         <Script

@@ -106,6 +106,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
             src={imageSrc}
             alt={title}
             fill
+            sizes="(max-width: 768px) 92vw, 402px"
             quality={90}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
           />
@@ -118,12 +119,12 @@ export const GlassCard: React.FC<GlassCardProps> = ({
         <div className="relative z-10 flex items-start justify-between w-full">
           {badge ? (
             <span
-              className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide shadow-md backdrop-blur-sm ${getBadgeStyle()}`}
+              className={`inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold tracking-wide shadow-md ${getBadgeStyle()}`}
             >
               {badge}
             </span>
           ) : stepNumber ? (
-            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-widest bg-white/20 text-white backdrop-blur-md border border-white/20">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-black tracking-widest bg-white/20 text-white border border-white/15">
               {stepNumber}
             </span>
           ) : (
@@ -131,7 +132,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
           )}
 
           {Icon && (
-            <div className="h-9 w-9 rounded-xl bg-black/40 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/80 group-hover:text-white transition-colors">
+            <div className="h-9 w-9 rounded-xl bg-black/65 border border-white/15 flex items-center justify-center text-white/80 group-hover:text-white transition-colors">
               <Icon className="h-4.5 w-4.5" />
             </div>
           )}
@@ -162,7 +163,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
               {tags.map((tag, idx) => (
                 <span
                   key={idx}
-                  className="text-[10px] px-2 py-0.5 rounded-md font-medium bg-black/40 text-slate-300 border border-white/10 backdrop-blur-sm"
+                  className="text-[10px] px-2 py-0.5 rounded-md font-medium bg-black/65 text-slate-300 border border-white/15"
                 >
                   {tag}
                 </span>
@@ -192,15 +193,15 @@ export const GlassCard: React.FC<GlassCardProps> = ({
   // Fallback for cards without imageSrc (standard clean glass card)
   return (
     <div
-      className={`group relative flex flex-col justify-between overflow-hidden backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 ${
+      className={`group relative flex flex-col justify-between overflow-hidden transition-all duration-300 hover:-translate-y-1.5 ${
         compact ? 'rounded-2xl p-4 sm:p-5' : 'rounded-3xl p-5 sm:p-6'
       } ${
         isLight
           ? 'bg-white/95 border border-slate-200/90 shadow-[0_10px_30px_-5px_rgba(15,23,42,0.06)] hover:border-[#5c7090]/60 hover:bg-white hover:shadow-[0_16px_35px_-5px_rgba(92,112,144,0.16)]'
-          : 'bg-[#0d1624]/90 border border-white/10 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.45)] hover:border-[#5c7090]/60 hover:bg-[#111c2e] hover:shadow-[0_4px_25px_rgba(92,112,144,0.22)]'
+          : 'bg-gradient-to-b from-[#131e31]/95 to-[#0b1320]/98 border border-white/15 shadow-[0_15px_35px_-10px_rgba(0,0,0,0.45)] hover:border-[#5c7090]/60 hover:from-[#162338] hover:to-[#0f1929] hover:shadow-[0_4px_25px_rgba(92,112,144,0.22)]'
       } ${className}`}
     >
-      <div className="pointer-events-none absolute -top-20 -left-20 h-40 w-40 rounded-full bg-[#5c7090]/15 blur-2xl transition duration-500 group-hover:bg-[#5c7090]/25 group-hover:scale-125" />
+      <div className="pointer-events-none absolute -top-20 -left-20 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(92,112,144,0.18)_0%,transparent_70%)] transition duration-500 group-hover:scale-125" />
 
       <div>
         <div className={`flex items-center justify-between gap-3 ${compact ? 'mb-3' : 'mb-3.5'}`}>
@@ -230,7 +231,7 @@ export const GlassCard: React.FC<GlassCardProps> = ({
           </div>
 
           {badge && (
-            <span className="rounded-full bg-[#5c7090]/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#5c7090] border border-[#5c7090]/30 backdrop-blur-sm">
+            <span className="rounded-full bg-[#5c7090]/20 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#5c7090] border border-[#5c7090]/30">
               {badge}
             </span>
           )}

@@ -465,7 +465,7 @@ export default function LoadingScreenLab() {
         {/* Aura de respiración ambiental */}
         <div
           data-aura
-          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-sky-300/20 blur-[90px]"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-[520px] w-[520px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(125,211,252,0.22)_0%,transparent_70%)]"
         />
 
         {/* ============================================================ */}
@@ -728,7 +728,7 @@ export default function LoadingScreenLab() {
 
       {/* Selector rápido de hitos */}
       <div className="absolute left-1/2 top-5 z-50 -translate-x-1/2">
-        <div className="flex max-w-[94vw] items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#051c3a]/85 p-1.5 shadow-2xl shadow-black/40 backdrop-blur-xl">
+        <div className="flex max-w-[94vw] items-center gap-1 overflow-x-auto rounded-full border border-white/15 bg-[#051c3a]/95 p-1.5 shadow-2xl shadow-black/40">
           {MILESTONES.map((m) => (
             <button
               key={m.id}
@@ -747,7 +747,7 @@ export default function LoadingScreenLab() {
           showControls ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'
         }`}
       >
-        <div className="rounded-2xl border border-white/15 bg-[#051c3a]/90 p-3.5 text-white shadow-2xl shadow-black/50 backdrop-blur-2xl sm:p-4">
+        <div className="rounded-2xl border border-white/15 bg-[#051c3a]/95 p-3.5 text-white shadow-2xl shadow-black/50 sm:p-4">
           <div className="mb-3 flex items-center gap-3">
             <span className="w-12 font-mono text-[11px] text-sky-300">{time.toFixed(2)}s</span>
             <input
@@ -801,7 +801,7 @@ export default function LoadingScreenLab() {
       {/* Botón de alternar controles */}
       <button
         onClick={() => setShowControls((s) => !s)}
-        className="absolute bottom-6 right-6 z-50 rounded-full border border-white/15 bg-black/40 p-2.5 text-white/80 shadow-lg backdrop-blur-md transition-all hover:bg-black/60 hover:text-white active:scale-90"
+        className="absolute bottom-6 right-6 z-50 rounded-full border border-white/15 bg-black/75 p-2.5 text-white/80 shadow-lg transition-all hover:bg-black/90 hover:text-white active:scale-90"
         title={showControls ? 'Ocultar controles' : 'Mostrar controles'}
       >
         {showControls ? <Sliders className="h-4 w-4" /> : <Eye className="h-4 w-4" />}

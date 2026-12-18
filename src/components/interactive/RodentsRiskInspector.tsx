@@ -34,16 +34,16 @@ const ZONES = [
     dangerLevel: 'Riesgo alto',
     riskLabel: 'Alto',
     dangerColor: 'text-amber-800 bg-amber-50 border-amber-200',
-    title: 'Control Estructural en Silos y Almacenes',
+    title: 'Control en bodegas y almacenes',
     subtitle: 'Protección de Inventario y Cadena de Suministro',
     threat:
-      'Contaminación por orina, heces y pelos sobre materias primas y producto empacado. Riesgo inminente de decomisos y multas sanitarias de Secretarías de Salud.',
+      'Contaminación por orina, heces y pelos sobre materias primas y producto empacado, con riesgo de hallazgos en auditorías y sanciones sanitarias.',
     solution:
-      'Sellado perimetral no cruento de juntas constructivas, faldones de acero en puertas de andén y estaciones de captura limpia sin riesgo de toxicidad.',
+      'Sellado de accesos en juntas y puertas de andén, con burletes o barreras según cada caso, y trampas de captura mecánica en las áreas internas, sin cebos tóxicos cerca del producto.',
     imageSrc: '/images/cards/card_roedores.jpg',
     actionLabel: 'Proteger Bodegas de Almacenamiento',
     serviceKey: 'Control de Roedores - Bodegas e Inventario',
-    badges: ['Inocuidad BPM', 'Prevención de Contaminación', 'Sellado de Andenes'],
+    badges: ['Enfoque BPM', 'Prevención de contaminación', 'Sellado de accesos'],
   },
   {
     id: 'perimeter',
@@ -53,15 +53,15 @@ const ZONES = [
     riskLabel: 'Medio',
     dangerColor: 'text-purple-800 bg-purple-50 border-purple-200',
     title: 'Cebado Georreferenciado y Trazabilidad QR',
-    subtitle: 'Dispositivos Inviolables de Doble Seguridad',
+    subtitle: 'Estaciones de seguridad con trazabilidad digital',
     threat:
-      'Invasión continua de Rattus norvegicus proveniente de redes de alcantarillado público, canales de desagüe y zonas verdes limítrofes.',
+      'Ingreso de Rattus norvegicus desde redes de alcantarillado, canales de desagüe y zonas verdes vecinas.',
     solution:
-      'Despliegue perimetral de cajas cebadoras inviolables de polipropileno virgen de alto impacto con cerradura de seguridad y lectura digital por código QR.',
+      'Estaciones cebaderas de seguridad con cerradura, instaladas en el perímetro y registradas con código QR para el seguimiento de cada revisión.',
     imageSrc: '/images/cards/card_cebo_qr.jpg',
-    actionLabel: 'Ver Estaciones QR Inviolables',
+    actionLabel: 'Ver estaciones QR de seguridad',
     serviceKey: 'Control de Roedores - Cebado Técnico',
-    badges: ['Llave Inviolable', 'Monitoreo QR Digital', 'Protección para Mascotas'],
+    badges: ['Estación con cerradura', 'Registro QR', 'Menor exposición de mascotas y fauna'],
   },
 ];
 
@@ -107,7 +107,7 @@ export const RodentsRiskInspector: React.FC<RodentsRiskInspectorProps> = ({ onOp
       </div>
 
       {/* Main Interactive Stage Box */}
-      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 backdrop-blur-xl shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white/95 shadow-[0_20px_50px_rgba(0,0,0,0.08)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left Details */}
           <div className="flex flex-col items-start text-left">
@@ -161,10 +161,11 @@ export const RodentsRiskInspector: React.FC<RodentsRiskInspectorProps> = ({ onOp
               src={current.imageSrc}
               alt={current.title}
               fill
+              sizes="(max-width: 768px) 92vw, 402px"
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 via-transparent to-transparent opacity-60" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/95 border border-slate-200 text-[10px] font-bold text-slate-800 tracking-wider uppercase shadow-xs">
               Control Técnico Activo
             </div>
           </div>

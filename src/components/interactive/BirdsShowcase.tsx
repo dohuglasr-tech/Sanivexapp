@@ -11,12 +11,12 @@ interface BirdsShowcaseProps {
 const SYSTEMS = [
   {
     id: 'mallas',
-    title: 'Mallas de Alta Tenacidad UV',
+    title: 'Mallas de exclusión',
     subtitle: 'Exclusión Mecánica en Puntos Críticos',
     badge: 'Protección estructural',
     badgeVariant: 'blue',
     description:
-      'Redes de polietileno de alta densidad con protección UV, sujetas con guayas de acero inoxidable. Bloquean cerchas y marquesinas sin afectar la ventilación ni la iluminación natural.',
+      'Redes resistentes a la intemperie, instaladas con el sistema de sujeción adecuado a cada estructura. Bloquean cerchas y marquesinas sin afectar la ventilación ni la iluminación natural.',
     features: ['Discretas a la vista', 'Mantiene el flujo de aire', 'Alta durabilidad'],
     metric: 'Exclusión Física',
     metricDesc: 'Barrera disuasiva sin maltrato animal',
@@ -27,11 +27,11 @@ const SYSTEMS = [
   {
     id: 'puas',
     title: 'Púas antiposamiento en acero inoxidable',
-    subtitle: 'Acero Inoxidable Grado 316 sobre Policarbonato',
+    subtitle: 'Púas de puntas romas sobre base flexible',
     badge: 'Sin Maltrato Animal',
     badgeVariant: 'teal',
     description:
-      'Varillas con puntas romas redondeadas montadas sobre bases flexibles con protección UV. Disuaden mecánicamente el posamiento y la anidación en cornisas, letreros corporativos y canales.',
+      'Varillas de puntas romas que impiden que las aves se posen y aniden en cornisas, letreros y canales, sin hacerles daño.',
     features: ['Puntas romas no dañinas', 'Alta resistencia a la intemperie', 'Adaptables a cualquier perfil arquitectónico'],
     metric: 'Exclusión física',
     metricDesc: 'Evita anidación en puntos estructurales',
@@ -42,14 +42,14 @@ const SYSTEMS = [
   {
     id: 'laser',
     title: 'Disuasión activa',
-    subtitle: 'Sistemas Ópticos de Barrido Perimetral',
-    badge: 'Bio-tecnología de Última Generación',
+    subtitle: 'Alternativas según cada caso',
+    badge: 'Disuasión activa',
     badgeVariant: 'purple',
     description:
       'Evaluamos cada caso y contemplamos diferentes alternativas de disuasión (visual, sonora o láser) según el tipo de estructura, la presión de aves y su operación.',
-    features: ['Patrón aleatorio no habituable', 'Cobertura perimetral de grandes superficies', 'Silencioso y de bajo consumo'],
+    features: ['Visual, sonora o láser', 'Se define tras la evaluación'],
     metric: 'Según evaluación',
-    metricDesc: 'En naves de gran volumen',
+    metricDesc: 'Complementa las barreras físicas',
     imageSrc: '/images/cards/card_laser_aves.jpg',
     actionLabel: 'Ver Tecnología Láser',
     serviceKey: 'Control de Aves - Sistemas Ópticos',
@@ -63,7 +63,7 @@ export const BirdsShowcase: React.FC<BirdsShowcaseProps> = ({ onOpenQuote: _onOp
   return (
     <div className="w-full flex flex-col gap-4 lg:gap-5">
       {/* System Tabs */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/90 border border-white/20 backdrop-blur-2xl shadow-2xl">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3 p-1.5 sm:p-2 rounded-2xl bg-[#0c1624]/95 border border-white/15 shadow-2xl">
         {SYSTEMS.map((system, idx) => {
           const isActive = idx === activeIdx;
           return (
@@ -97,7 +97,7 @@ export const BirdsShowcase: React.FC<BirdsShowcaseProps> = ({ onOpenQuote: _onOp
       </div>
 
       {/* Main Showcase Stage Card */}
-      <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-gradient-to-b from-[#101d2d]/95 to-[#08121c]/98 backdrop-blur-2xl shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
+      <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-b from-[#101d2d]/95 to-[#08121c]/98 shadow-[0_25px_60px_rgba(0,0,0,0.65)] p-5 sm:p-7">
         <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_0.9fr] gap-6 items-center">
           {/* Left info column */}
           <div className="flex flex-col items-start text-left">
@@ -153,7 +153,7 @@ export const BirdsShowcase: React.FC<BirdsShowcaseProps> = ({ onOpenQuote: _onOp
               className="object-cover transition-transform duration-700 group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0b1420] via-transparent to-transparent opacity-80" />
-            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0b1420]/80 backdrop-blur-md border border-white/20 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
+            <div className="absolute top-3 right-3 px-3 py-1 rounded-full bg-[#0b1420]/90 border border-white/15 text-[10px] font-bold text-slate-200 tracking-wider uppercase">
               Exclusión Ética
             </div>
           </div>

@@ -33,15 +33,15 @@ const PILLARS = [
   },
   {
     id: 'insumos',
-    title: 'Insumos de Grado Sanitario',
+    title: 'Productos con registro vigente',
     short: 'Productos con registro vigente',
     icon: Leaf,
     description:
-      'Utilización exclusiva de rodenticidas e insecticidas avanzados, aprobados por el Ministerio de Salud y diseñados para generar el menor impacto ambiental posible.',
-    tags: ['MinSalud', 'Biorracionales', 'Bajo Impacto', 'Seguridad Humana'],
+      'Usamos rodenticidas, insecticidas y desinfectantes con registro vigente ante la autoridad competente, elegidos para generar el menor impacto posible en personas, fauna y ambiente.',
+    tags: ['Registro vigente', 'Biorracionales', 'Bajo impacto', 'Fichas de seguridad disponibles'],
     color: 'from-emerald-500/20 to-teal-600/10',
     borderColor: 'border-emerald-500/40',
-    badgeText: 'Aprobado Ministerio de Salud',
+    badgeText: 'Uso responsable',
   },
   {
     id: 'analitica',
@@ -49,11 +49,11 @@ const PILLARS = [
     short: 'Plataforma & Analítica',
     icon: Activity,
     description:
-      'Plataforma tecnológica con acceso en línea a trazabilidad de servicios, mapas de calor, análisis de tendencias y verificación de planes de acción.',
+      'Acceso en línea a los informes de cada servicio, las tendencias del monitoreo y el seguimiento de los planes de acción.',
     tags: ['Acceso en Línea', 'Mapas de Calor', 'Tendencias', 'Trazabilidad Digital'],
     color: 'from-cyan-500/20 to-sky-600/10',
     borderColor: 'border-cyan-500/40',
-    badgeText: 'Portal en Tiempo Real',
+    badgeText: 'Portal de Clientes',
   },
 ];
 
@@ -66,7 +66,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
       {/* Top Header Section */}
       <div className="flex flex-col gap-1.5 mb-3 sm:mb-4 text-left">
         <div className="flex items-center gap-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-white backdrop-blur-md shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 border border-white/25 text-[11px] font-semibold text-white shadow-xs">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-300 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-300"></span>
@@ -87,9 +87,9 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
       {/* Main Grid: Left Narrative & Pillars | Right Diagnostic Card */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-stretch">
         {/* Left Column (col-span-7): Corporate Manifesto + Pillars */}
-        <div className="lg:col-span-7 flex flex-col justify-between gap-4 bg-[#091526]/85 border border-white/20 rounded-2xl p-5 sm:p-6 backdrop-blur-2xl shadow-[0_25px_60px_rgba(10,20,35,0.4)] overflow-hidden relative group text-left">
+        <div className="lg:col-span-7 flex flex-col justify-between gap-4 bg-[#091526]/95 border border-white/15 rounded-2xl p-5 sm:p-6 shadow-[0_25px_60px_rgba(10,20,35,0.4)] overflow-hidden relative group text-left">
           {/* Subtle Ambient glow inside card */}
-          <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-sky-500/10 blur-[90px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(14,165,233,0.14)_0%,transparent_70%)] pointer-events-none" />
 
           {/* Statement Paragraphs */}
           <div className="flex flex-col gap-2.5 relative z-10">
@@ -196,7 +196,7 @@ export const AboutSanivex: React.FC<AboutSanivexProps> = ({ onOpenQuote: _onOpen
         <div className="lg:col-span-5 flex flex-col justify-between gap-4 bg-gradient-to-br from-[#122338]/95 via-[#0e1c2e]/95 to-[#091523]/95 border border-cyan-400/40 p-5 sm:p-6 rounded-2xl shadow-[0_25px_60px_rgba(10,20,35,0.4)] relative overflow-hidden text-left">
           {/* Glossy top highlight */}
           <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent" />
-          <div className="absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-cyan-500/10 blur-2xl pointer-events-none" />
+          <div className="absolute -bottom-10 -right-10 w-44 h-44 rounded-full bg-[radial-gradient(circle,rgba(6,182,212,0.14)_0%,transparent_70%)] pointer-events-none" />
 
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between mb-0.5">
