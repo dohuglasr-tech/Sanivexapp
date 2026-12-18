@@ -33,15 +33,15 @@ const PILLARS = [
   },
   {
     id: 'insumos',
-    title: 'Insumos de Grado Sanitario',
+    title: 'Productos con registro vigente',
     short: 'Productos con registro vigente',
     icon: Leaf,
     description:
-      'Utilización exclusiva de rodenticidas e insecticidas avanzados, aprobados por el Ministerio de Salud y diseñados para generar el menor impacto ambiental posible.',
-    tags: ['MinSalud', 'Biorracionales', 'Bajo Impacto', 'Seguridad Humana'],
+      'Usamos rodenticidas, insecticidas y desinfectantes con registro vigente ante la autoridad competente, elegidos para generar el menor impacto posible en personas, fauna y ambiente.',
+    tags: ['Registro vigente', 'Biorracionales', 'Bajo impacto', 'Fichas de seguridad disponibles'],
     color: 'from-emerald-500/20 to-teal-600/10',
     borderColor: 'border-emerald-500/40',
-    badgeText: 'Aprobado Ministerio de Salud',
+    badgeText: 'Uso responsable',
   },
   {
     id: 'analitica',
@@ -49,11 +49,11 @@ const PILLARS = [
     short: 'Plataforma & Analítica',
     icon: Activity,
     description:
-      'Plataforma tecnológica con acceso en línea a trazabilidad de servicios, mapas de calor, análisis de tendencias y verificación de planes de acción.',
+      'Acceso en línea a los informes de cada servicio, las tendencias del monitoreo y el seguimiento de los planes de acción.',
     tags: ['Acceso en Línea', 'Mapas de Calor', 'Tendencias', 'Trazabilidad Digital'],
     color: 'from-cyan-500/20 to-sky-600/10',
     borderColor: 'border-cyan-500/40',
-    badgeText: 'Portal en Tiempo Real',
+    badgeText: 'Portal de Clientes',
   },
 ];
 

@@ -11,12 +11,12 @@ interface BirdsShowcaseProps {
 const SYSTEMS = [
   {
     id: 'mallas',
-    title: 'Mallas de Alta Tenacidad UV',
+    title: 'Mallas de exclusión',
     subtitle: 'Exclusión Mecánica en Puntos Críticos',
     badge: 'Protección estructural',
     badgeVariant: 'blue',
     description:
-      'Redes de polietileno de alta densidad con protección UV, sujetas con guayas de acero inoxidable. Bloquean cerchas y marquesinas sin afectar la ventilación ni la iluminación natural.',
+      'Redes resistentes a la intemperie, instaladas con el sistema de sujeción adecuado a cada estructura. Bloquean cerchas y marquesinas sin afectar la ventilación ni la iluminación natural.',
     features: ['Discretas a la vista', 'Mantiene el flujo de aire', 'Alta durabilidad'],
     metric: 'Exclusión Física',
     metricDesc: 'Barrera disuasiva sin maltrato animal',
@@ -27,11 +27,11 @@ const SYSTEMS = [
   {
     id: 'puas',
     title: 'Púas antiposamiento en acero inoxidable',
-    subtitle: 'Acero Inoxidable Grado 316 sobre Policarbonato',
+    subtitle: 'Púas de puntas romas sobre base flexible',
     badge: 'Sin Maltrato Animal',
     badgeVariant: 'teal',
     description:
-      'Varillas con puntas romas redondeadas montadas sobre bases flexibles con protección UV. Disuaden mecánicamente el posamiento y la anidación en cornisas, letreros corporativos y canales.',
+      'Varillas de puntas romas que impiden que las aves se posen y aniden en cornisas, letreros y canales, sin hacerles daño.',
     features: ['Puntas romas no dañinas', 'Alta resistencia a la intemperie', 'Adaptables a cualquier perfil arquitectónico'],
     metric: 'Exclusión física',
     metricDesc: 'Evita anidación en puntos estructurales',
@@ -42,14 +42,14 @@ const SYSTEMS = [
   {
     id: 'laser',
     title: 'Disuasión activa',
-    subtitle: 'Sistemas Ópticos de Barrido Perimetral',
-    badge: 'Bio-tecnología de Última Generación',
+    subtitle: 'Alternativas según cada caso',
+    badge: 'Disuasión activa',
     badgeVariant: 'purple',
     description:
       'Evaluamos cada caso y contemplamos diferentes alternativas de disuasión (visual, sonora o láser) según el tipo de estructura, la presión de aves y su operación.',
-    features: ['Patrón aleatorio no habituable', 'Cobertura perimetral de grandes superficies', 'Silencioso y de bajo consumo'],
+    features: ['Visual, sonora o láser', 'Se define tras la evaluación'],
     metric: 'Según evaluación',
-    metricDesc: 'En naves de gran volumen',
+    metricDesc: 'Complementa las barreras físicas',
     imageSrc: '/images/cards/card_laser_aves.jpg',
     actionLabel: 'Ver Tecnología Láser',
     serviceKey: 'Control de Aves - Sistemas Ópticos',

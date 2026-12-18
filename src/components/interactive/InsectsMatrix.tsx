@@ -27,14 +27,14 @@ const SPECIMENS = [
   },
   {
     id: 'chinches',
-    name: 'Chinches de Cama',
+    name: 'Chinches de cama',
     scientific: 'Cimex lectularius',
-    badge: 'Alta complejidad hotelera',
+    badge: 'Común en hoteles y residencias',
     badgeVariant: 'purple',
-    subtitle: 'Choque Térmico + Micro-encapsulado',
+    subtitle: 'Vapor + tratamiento residual',
     description:
-      'Protocolo profundo que combina choque térmico con vapor seco sobrecalentado a 180°C para neutralizar ninfas y adultos, complementado con producto micro-encapsulado en zócalos y molduras.',
-    techMethod: 'Vapor seco > 180°C + Aspersión residual',
+      'Inspeccionamos colchones, camas, muebles y zócalos. Aplicamos vapor seco en colchones y muebles, tratamos grietas y molduras con producto residual focalizado y le damos recomendaciones para el manejo de ropa de cama. El control requiere visitas de seguimiento.',
+    techMethod: 'Vapor seco + tratamiento residual focalizado',
     reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Impacto directo en ciclo biológico',
     imageSrc: '/images/cards/card_chinches.jpg',
@@ -43,14 +43,14 @@ const SPECIMENS = [
   },
   {
     id: 'voladores',
-    name: 'Moscas y Voladores',
+    name: 'Moscas y voladores',
     scientific: 'Musca domestica & Dípteros',
-    badge: 'Normatividad BPM & Inocuidad',
+    badge: 'Enfoque BPM',
     badgeVariant: 'emerald',
-    subtitle: 'Lámparas Atrapainsectos UV Inastillables',
+    subtitle: 'Lámparas atrapainsectos UV',
     description:
-      'Dispositivos con tubos UV con protección inastillable (shatterproof) y láminas adhesivas con feromonas de atracción. Monitoreo constante sin dispersión ni contaminación en áreas de procesamiento.',
-    techMethod: 'Atracción UV + Adhesivo de alta retención',
+      'Lámparas UV con láminas adhesivas de captura. Permiten monitorear y reducir moscas y otros voladores sin aplicar productos en las áreas de proceso.\nPara insectos de granos almacenados usamos trampas con feromonas específicas.',
+    techMethod: 'Atracción UV + lámina adhesiva',
     reentryTime: 'Según la ficha técnica del producto (se informa antes del servicio).',
     effectiveness: 'Monitoreo y conteo periódico',
     imageSrc: '/images/cards/card_voladores.jpg',
@@ -130,7 +130,7 @@ export const InsectsMatrix: React.FC<InsectsMatrixProps> = ({ onOpenQuote: _onOp
               Clasificación: {current.scientific}
             </span>
 
-            <p className="mt-3 text-xs sm:text-sm text-slate-200/90 leading-relaxed font-light max-w-xl">
+            <p className="mt-3 text-xs sm:text-sm text-slate-200/90 leading-relaxed font-light max-w-xl whitespace-pre-line">
               {current.description}
             </p>
 

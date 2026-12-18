@@ -66,7 +66,7 @@ const NEEDS = [
     id: 'aves',
     label: 'Control y Exclusión de Aves',
     mappedOption: 'Control de Aves',
-    desc: 'Mallas UV, púas inox y disuasión óptica',
+    desc: 'Mallas, púas y disuasión según evaluación',
     icon: Building2,
   },
   {

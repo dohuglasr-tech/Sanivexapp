@@ -5,7 +5,7 @@ import Script from "next/script";
 import { Toaster } from "sonner";
 import { AttributionTracker } from "@/components/AttributionTracker";
 import { AnalyticsClicks } from "@/components/AnalyticsClicks";
-import { INSTAGRAM, WHATSAPP_BASE } from "@/lib/links";
+import { INSTAGRAM, FACEBOOK, LINKEDIN, WHATSAPP_BASE } from "@/lib/links";
 import "./globals.css";
 
 const GTM_ID = "GTM-KVLS6XLT";
@@ -173,6 +173,8 @@ const jsonLd = {
       ],
       "sameAs": [
         INSTAGRAM,
+        FACEBOOK,
+        LINKEDIN,
         WHATSAPP_BASE
       ],
       "hasOfferCatalog": {

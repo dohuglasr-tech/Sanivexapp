@@ -20,7 +20,7 @@ const TREATMENTS = [
     threat:
       'Dispersión y acumulación de bacterias, hongos patógenos y virus aerosolizados en ductos de aire acondicionado, salas de reuniones y zonas comunes cerradas.',
     solution:
-      'Generación de niebla fría con micro-gotas calibradas de 10 a 30 micras. Cobertura tridimensional sin condensación que protege equipos electrónicos y documentación.',
+      'Generación de niebla fría con micro-gotas de 10 a 30 micras y baja condensación, apta para áreas con equipos y documentos según el producto utilizado.',
     techMethod: 'Nebulizador ULV en Frío',
     reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/sanitization_clean.jpg',
@@ -33,17 +33,17 @@ const TREATMENTS = [
     tabLabel: 'Áreas clínicas',
     level: 'Según protocolo del cliente',
     levelColor: 'text-cyan-300 bg-cyan-500/10 border-cyan-500/30',
-    title: 'Desinfección de Alto Nivel',
-    subtitle: 'Protocolos Asépticos en Salas Blancas y Plantas',
+    title: 'Desinfección de superficies',
+    subtitle: 'Áreas críticas de plantas y laboratorios',
     threat:
-      'Riesgo crítico de contaminación cruzada microbiana en laboratorios farmacéuticos, centrales de mezclas y líneas de empaque de alimentos perecederos.',
+      'Riesgo de contaminación cruzada en laboratorios, áreas de empaque y zonas de alimentos perecederos.',
     solution:
-      'Aplicación focalizada de amonios cuaternarios de 5ta generación y peróxido acelerado. Acción residual antimicrobiana con certificación para auditorías HACCP/BPM.',
+      'Aspersión focalizada y frotado con desinfectantes con registro vigente (por ejemplo amonios cuaternarios o peróxido de hidrógeno), según el protocolo de su planta. Entregamos el registro del servicio como soporte para sus auditorías.',
     techMethod: 'Aspersión Focalizada & Frotado',
     reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/hero_technician.jpg',
-    serviceKey: 'Sanitización - Desinfección de Alto Nivel',
-    badges: ['5ta Generación', 'Registro Vigente', 'No Corrosivo'],
+    serviceKey: 'Sanitización - Desinfección de superficies',
+    badges: ['Según protocolo del cliente', 'Ficha técnica disponible'],
   },
   {
     id: 'termonebulizacion',
@@ -51,17 +51,17 @@ const TREATMENTS = [
     tabLabel: 'Termonebulización',
     level: 'Bodegas altas y áreas específicas',
     levelColor: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/30',
-    title: 'Termonebulización de Grandes Espacios',
-    subtitle: 'Penetración Profunda en Alturas y Bodegas',
+    title: 'Termonebulización',
+    subtitle: 'Para bodegas altas y tratamientos puntuales',
     threat:
-      'Inaccesibilidad manual para desinfectar techumbres, estructuras superiores, silos y áreas de almacenamiento con más de 8 metros de altura libre.',
+      'Techumbres, estructuras superiores y zonas de almacenamiento de difícil acceso manual.',
     solution:
       'Contamos con equipos de gran caudal para bodegas de gran altura y equipos portátiles para áreas pequeñas o tratamientos puntuales. El producto y la dosis se eligen según el objetivo del tratamiento.',
-    techMethod: 'Termonebulizador Industrial',
-    reentryTime: '< 3 Horas',
+    techMethod: 'Termonebulizador de gran caudal o portátil',
+    reentryTime: 'Según la ficha técnica del producto',
     imageSrc: '/images/cards/card_blindaje_roedores.jpg',
     serviceKey: 'Sanitización - Termonebulización Masiva',
-    badges: ['Alta Penetración', 'Grandes Alturas', 'Acta Digital Certificada'],
+    badges: ['Bodegas altas', 'Áreas específicas', 'Registro digital del servicio'],
   },
 ];
 
