@@ -36,10 +36,11 @@ export default function Home() {
   const [quoteModalOpen, setQuoteModalOpen] = useState(false);
   const [selectedService, setSelectedService] = useState('Manejo Integrado de Plagas (MIP)');
   const [selectedDetails, setSelectedDetails] = useState('');
+  const heroSectionRef = useRef<HTMLElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
   const isPlayingRef = useRef(true);
 
-  // 3D Sanivex emblem (se renderiza en desktop >= 1024px, 0% consumo en móvil)
+  // 3D Sanivex emblem (Split Hero en desktop >= 1024px / fondo medio-recortado a la derecha en móvil)
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -48,6 +49,11 @@ export default function Home() {
 
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 600;
+
+    const getPixelRatio = () =>
+      window.innerWidth < 1024
+        ? Math.min(window.devicePixelRatio, 1.5)
+        : Math.min(window.devicePixelRatio, 2);
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 1000);
     camera.position.set(0, 0.8, 21);
@@ -58,7 +64,7 @@ export default function Home() {
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(getPixelRatio());
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.15;
     container.appendChild(renderer.domElement);
@@ -294,6 +300,7 @@ export default function Home() {
     const distance = 21;
 
     const onDown = (e: MouseEvent | TouchEvent) => {
+      if (window.innerWidth < 1024) return;
       isDragging = true;
       prevX = 'touches' in e ? e.touches[0].clientX : e.clientX;
       prevY = 'touches' in e ? e.touches[0].clientY : e.clientY;
@@ -324,16 +331,34 @@ export default function Home() {
       const h = container.clientHeight || 600;
       camera.aspect = w / h;
       camera.updateProjectionMatrix();
+      renderer.setPixelRatio(getPixelRatio());
       renderer.setSize(w, h);
     };
     window.addEventListener('resize', onResize);
+
+    const resizeObserver = new ResizeObserver(() => onResize());
+    resizeObserver.observe(container);
+
+    let isHeroVisible = true;
+    const heroEl = heroSectionRef.current;
+    const heroVisibilityObserver = heroEl
+      ? new IntersectionObserver(
+          ([entry]) => {
+            isHeroVisible = entry.isIntersecting;
+          },
+          { threshold: 0.01 }
+        )
+      : null;
+    if (heroEl && heroVisibilityObserver) {
+      heroVisibilityObserver.observe(heroEl);
+    }
 
     const clock = new THREE.Clock();
     let rafId = 0;
 
     const animate = () => {
       rafId = requestAnimationFrame(animate);
-      if (window.innerWidth < 1024) return; // 0% GPU en móvil
+      if (window.innerWidth < 1024 && !isHeroVisible) return;
       const t = clock.getElapsedTime();
 
       camera.position.x = distance * Math.sin(phi) * Math.sin(theta);
@@ -355,6 +380,8 @@ export default function Home() {
     return () => {
       cancelAnimationFrame(rafId);
       disposed = true;
+      heroVisibilityObserver?.disconnect();
+      resizeObserver.disconnect();
       window.removeEventListener('resize', onResize);
       container.removeEventListener('mousedown', onDown);
       window.removeEventListener('mousemove', onMove);
@@ -507,6 +534,7 @@ export default function Home() {
         {/* SECCIÓN 1: HERO PRINCIPAL (Split Hero 3D en Desktop / Clean Fit en Móvil) */}
         {/* ========================================================================= */}
         <section
+          ref={heroSectionRef}
           id="hero"
           className={`relative w-full h-[100dvh] lg:h-screen lg:max-h-screen flex flex-col justify-center bg-[#05070b] px-4 sm:px-8 lg:px-16 pt-[calc(80px+env(safe-area-inset-top,0px))] sm:pt-[88px] lg:pt-[92px] pb-3 sm:pb-4 lg:pb-5 overflow-hidden ${getSectionMotion('hero')}`}
         >
@@ -529,7 +557,7 @@ export default function Home() {
             <div className="absolute bottom-0 inset-x-0 h-32 bg-gradient-to-b from-transparent via-[#05070b]/80 to-[#121e2c]" />
           </div>
 
-          <div className="relative mx-auto flex flex-col justify-center w-full max-w-[1600px] lg:grid lg:grid-cols-[1.08fr_0.92fr] items-center gap-4 sm:gap-6 lg:gap-8 xl:gap-10 my-auto z-10">
+          <div className="lg:relative mx-auto flex flex-col justify-center w-full max-w-[1600px] lg:grid lg:grid-cols-[1.08fr_0.92fr] items-center gap-4 sm:gap-6 lg:gap-8 xl:gap-10 my-auto z-10">
             {/* Columna Izquierda: Mensaje Comercial, Título Auténtico y Botones de Acción */}
             <div className="relative z-20 max-w-2xl flex flex-col items-start w-full">
               {/* Top Liquid Pill: "Somos los mejores en" */}
@@ -689,19 +717,24 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Columna Derecha: Icono 3D de Sanivex en Volumen (ELIMINADO en móvil, visible en escritorio >= lg) */}
-            <div className={`hidden lg:flex relative flex-col items-center justify-center lg:items-end w-full lg:mt-0 order-2 hero-emblem-enter ${
-              heroMounted ? 'hero-emblem-visible' : 'hero-emblem-hidden'
-            }`}>
-              <div className="relative w-full max-w-[400px] lg:max-w-[620px] mx-auto lg:mr-0">
-                <div className="organic-shell float-core relative aspect-square w-full scroll-grow bg-[#05070b]/40 min-h-[220px] lg:min-h-[260px] xl:min-h-[320px] max-h-[46vh]">
+            {/* Columna Derecha: Icono 3D de Sanivex (Fondo medio-recortado a la derecha en móvil / Split Hero intacto en desktop >= lg) */}
+            <div
+              className={`max-lg:pointer-events-none max-lg:absolute max-lg:inset-0 max-lg:z-0 max-lg:overflow-hidden lg:flex lg:relative lg:flex-col lg:justify-center lg:items-end lg:w-full lg:mt-0 lg:order-2 hero-emblem-enter ${
+                heroMounted ? 'hero-emblem-visible' : 'hero-emblem-hidden'
+              }`}
+            >
+              <div className="max-lg:absolute max-lg:top-[48%] max-lg:right-0 max-lg:-translate-y-1/2 max-lg:translate-x-[42%] max-lg:w-[min(155vw,660px)] max-lg:opacity-65 lg:relative lg:w-full lg:max-w-[620px] lg:mx-auto lg:mr-0">
+                <div className="organic-shell float-core relative aspect-square w-full scroll-grow bg-transparent lg:bg-[#05070b]/40 lg:min-h-[260px] xl:min-h-[320px] lg:max-h-[46vh]">
                   {/* 3D WebGL Canvas */}
-                  <div ref={mountRef} className="h-full w-full cursor-grab active:cursor-grabbing" />
+                  <div ref={mountRef} className="h-full w-full max-lg:blur-[2.5px] lg:cursor-grab lg:active:cursor-grabbing" />
 
                   {/* Radial subtle vignette */}
                   <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_55%,rgba(5,7,11,0.5)_100%)] pointer-events-none" />
                 </div>
               </div>
+
+              {/* Sutil velo de legibilidad sobre el lado izquierdo del texto solo en móvil */}
+              <div className="lg:hidden absolute inset-0 pointer-events-none bg-gradient-to-r from-[#05070b]/85 via-[#05070b]/55 to-[#05070b]/25 backdrop-blur-[1.5px]" />
             </div>
           </div>
         </section>
